@@ -12,7 +12,7 @@ Three preset scenarios show how blast radius scales non-linearly with where in t
 
 - **Scenario A — Single ingredient lot:** one input, one product line, bounded impact
 - **Scenario B — Shared ingredient across lines:** one chili lot, 14 SKUs, 2 product lines — the gut-punch case
-- **Scenario C — Packaging lot:** spans everything sharing a label run, irrespective of ingredient
+- **Scenario C, packaging lot:** one lot of jar lids that Cinderhaven buys and supplies to both co-packers; 8 Artisan Sauces, 15 lots
 
 Each scenario produces: units in channel, estimated sold-through, direct cost range (disposal + freight + retailer handling + admin), and the notification list. An FSMA 204 KDE/CTE mapping table shows which Key Data Elements at which Critical Tracking Events the data captures and where the gaps are.
 
@@ -43,7 +43,7 @@ cp data/profiles.yml.example data/profiles.yml
 cd data && dbt run && cd ..
 
 # 5. Pre-compute the scenario cache
-python pipeline/build_cache.py
+python pipeline/build_cache.py   # add --from-seed to skip the database
 
 # 6. Start the API
 uvicorn api.main:app --reload

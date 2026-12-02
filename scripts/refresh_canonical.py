@@ -23,7 +23,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 DEST = REPO / "reference"
-ARTIFACTS = ("canonical_values.json", "supersedes.txt")
+ARTIFACTS = ("canonical_values.json", "supersedes.txt", "retailer_display_labels.json")
 
 CANDIDATES = [
     os.environ.get("CINDERHAVEN_PLATFORM", ""),

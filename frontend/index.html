@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Blast Radius — Recall Traceability</title>
+  <title>The Blast Radius: Recall Traceability</title>
   <link rel="stylesheet" href="src/styles.css" />
   <meta name="description" content="A shared-ingredient lot touches many runs, so a recall is every batch that lot entered. One day expands to 23 lots, 14 SKUs, six retailers." />
   <meta property="og:title" content="The Blast Radius: Recall Traceability" />
@@ -32,12 +32,12 @@
       <h1 class="chart-title">It's 2pm Friday. Your tomato supplier just called.</h1>
       <p class="hook-body">
         The recall coordinator at your distributor has already stopped shipments. FDA wants
-        lot-level records within 24 hours — where it came from, where it went, who touched it.
+        lot-level records within 24 hours: where it came from, where it went, who touched it.
         You have three co-manufacturers, four finished-goods SKUs, and product in 47 retailers
         across 11 states. How much is in the channel?
       </p>
       <div class="hook-stat">$10M+</div>
-      <div class="hook-stat-label">average cost of a food recall — before attorney fees or brand damage</div>
+      <div class="hook-stat-label">average cost of a food recall, before attorney fees or brand damage</div>
       <p class="hook-insight">
         The brands that survive a recall already know exactly where every lot went. The ones that
         don't are building their traceability system with an FDA investigator in the building.
@@ -56,11 +56,13 @@
         <div id="graph-container"></div>
         <aside id="scope-panel"></aside>
       </div>
-      <p class="graph-disclosure">Data: Cinderhaven Provisions, a synthetic demonstration dataset (not a client).</p>
+      <p class="graph-disclosure">Cinderhaven Provisions is a fictional company, and its figures are a synthetic dataset. Retailers are shown by type.</p>
+      <p class="graph-disclosure">Scenario C: Cinderhaven buys the jar lids and supplies both co-packers. That is why one bad lid lot reaches sauces made at two plants.</p>
+      <p class="graph-disclosure">Cases in channel are a modeled estimate: a random 5% to 35% of each shipment, whatever the lot's age. Direct cost is $9 to $14 per case in channel.</p>
       <div id="comparison-strip"></div>
     </section>
 
-    <!-- Scenario B narrative — the gut-punch -->
+    <!-- Scenario B narrative: the gut-punch -->
     <section class="narrative" id="scenario-b-narrative">
       <h2 class="chart-title">Scenario B is not a bigger version of Scenario A</h2>
       <div class="narrative-cols">
@@ -74,14 +76,14 @@
           <p class="narrative-body">
             Scenario B is what actually happens when a shared-ingredient lot touches multiple
             production runs. The same chili flakes lot went into your hot sauce on Monday,
-            your spice blend on Wednesday, and your seasoning mix the following week — because
+            your spice blend on Wednesday, and your seasoning mix the following week, because
             your co-manufacturer ran three separate batches from the same pallet.
           </p>
         </div>
         <div class="narrative-col">
           <p class="narrative-body">
             The result: 23 affected lots, 14 SKUs across two product lines, 6 retailers to
-            notify, 5,785 cases still in channel. That is 47.8× the blast radius of Scenario A —
+            notify, 5,785 cases still in channel. That is 47.8× the blast radius of Scenario A,
             from one shared ingredient lot.
           </p>
           <p class="narrative-insight">
@@ -94,13 +96,13 @@
 
       <div class="margin-math">
         <div class="margin-math__col">
-          <div class="margin-math__label">Scenario B — product retrieval cost</div>
-          <div class="margin-math__value">$52K–$81K</div>
+          <div class="margin-math__label">Scenario B: product retrieval cost</div>
+          <div class="margin-math__value">$52K to $81K</div>
           <div class="margin-math__sub">total direct retrieval cost, all channels</div>
         </div>
         <div class="margin-math__divider">vs.</div>
         <div class="margin-math__col">
-          <div class="margin-math__label">Full recall — industry average</div>
+          <div class="margin-math__label">Full recall: industry average</div>
           <div class="margin-math__value">$10M+</div>
           <div class="margin-math__sub">product retrieval + logistics + testing + legal + PR + shelf recovery</div>
         </div>
@@ -108,7 +110,7 @@
         <div class="margin-math__col">
           <div class="margin-math__label">Cinderhaven annual EBITDA (est.)</div>
           <div class="margin-math__value">~$3.7M</div>
-          <div class="margin-math__sub">assumed 11% EBITDA × $33.2M TTM revenue (retail scan, through 2025-12-27) — a full recall wipes out ~2.7 years</div>
+          <div class="margin-math__sub">assumed 11% EBITDA × $33.2M TTM revenue (retail scan, through 2025-12-27); a full recall wipes out ~2.7 years</div>
         </div>
       </div>
     </section>
@@ -118,7 +120,7 @@
 
       <!-- FSMA 204 KDE/CTE mapping table -->
       <div class="evidence-block">
-        <h2 class="chart-title">FSMA 204 compliance — July 20, 2028</h2>
+        <h2 class="chart-title">FSMA 204: no FDA enforcement before July 20, 2028</h2>
         <p class="evidence-intro">
           Section 204 of the Food Safety Modernization Act requires traceability records for
           high-risk foods at each Critical Tracking Event (CTE). The table below maps FDA's
@@ -173,7 +175,7 @@
               <tr>
                 <td></td>
                 <td>Reference document (BOL / PO)</td>
-                <td>—</td>
+                <td>none yet</td>
                 <td><span class="kde-status kde-status--warn">Planned</span></td>
               </tr>
 
@@ -247,15 +249,16 @@
               <tr>
                 <td></td>
                 <td>Reference document (BOL)</td>
-                <td>—</td>
+                <td>none yet</td>
                 <td><span class="kde-status kde-status--warn">Planned</span></td>
               </tr>
             </tbody>
           </table>
         </div>
         <p class="evidence-footnote">
-          FSMA 204 compliance deadline: July 20, 2028 (FR Doc. 2025-14967 + Continuing
-          Appropriations Act of 2026). Applies to FDA-regulated foods on the Food Traceability
+          July 20, 2028 is the earliest date FDA may enforce FSMA 204. Congress set it in the
+          Continuing Appropriations Act of 2026. FDA has proposed moving the compliance date
+          itself (FR Doc. 2025-14967), but that proposal is not final. The rule applies to FDA-regulated foods on the Food Traceability
           List (FTL). Hot sauces and spice blends are not on the current FTL; upstream fresh
           ingredients may trigger requirements at the receiving CTE.
         </p>
@@ -263,7 +266,7 @@
 
       <!-- Traceability readiness checklist -->
       <div class="evidence-block">
-        <h2 class="chart-title">Traceability readiness — ten questions</h2>
+        <h2 class="chart-title">Traceability readiness: ten questions</h2>
         <p class="evidence-intro">
           Most small food brands cannot answer all ten of these questions in under an hour.
           A brand that can is ready for FSMA 204 and for the Friday 2pm call.
@@ -288,7 +291,7 @@
             <span class="checklist-num">03</span>
             <div class="checklist-content">
               <div class="checklist-q">Do your co-manufacturers provide batch records that link input lot codes to output lot codes?</div>
-              <div class="checklist-detail">This is the Transformation CTE. It's where most small brands have a gap — the co-packer has the data, but no one ever asked for it.</div>
+              <div class="checklist-detail">This is the Transformation CTE. It's where most small brands have a gap. The co-packer has the data, but no one ever asked for it.</div>
             </div>
           </div>
           <div class="checklist-item">
@@ -302,7 +305,7 @@
             <span class="checklist-num">05</span>
             <div class="checklist-content">
               <div class="checklist-q">Can you identify every retailer and distributor that received a specific FG lot?</div>
-              <div class="checklist-detail">Ship-to records at the case-lot level — not just the order or the SKU. Distributor breaks into sub-lots that need to be tracked separately.</div>
+              <div class="checklist-detail">Ship-to records at the case-lot level, not just the order or the SKU. Distributor breaks into sub-lots that need to be tracked separately.</div>
             </div>
           </div>
           <div class="checklist-item">
@@ -330,21 +333,22 @@
             <span class="checklist-num">09</span>
             <div class="checklist-content">
               <div class="checklist-q">Do you have a recall SOP that names the data systems, the record owners, and the 24-hour response plan?</div>
-              <div class="checklist-detail">The SOP doesn't run the recall — but it determines how fast you can. Every hour of delay widens the blast radius.</div>
+              <div class="checklist-detail">The SOP doesn't run the recall, but it determines how fast you can. Every hour of delay widens the blast radius.</div>
             </div>
           </div>
           <div class="checklist-item">
             <span class="checklist-num">10</span>
             <div class="checklist-content">
               <div class="checklist-q">Have you run a mock trace in the last 12 months?</div>
-              <div class="checklist-detail">A trace drill — pick a lot code, run it forward, produce the full notification list — is the only way to verify the system works before the real call comes.</div>
+              <div class="checklist-detail">A trace drill (pick a lot code, run it forward, produce the full notification list) is the only way to verify the system works before the real call comes.</div>
             </div>
           </div>
         </div>
 
         <p class="evidence-footnote">
-          Data for this tool uses seed=400 (Cinderhaven Provisions genealogy, synthetic).
-          Recall cost floor: Deloitte/GMA/FMI (2010), conservative. FSMA 204 deadline: July 20, 2028.
+          Cinderhaven Provisions is a fictional company. This tool uses its synthetic lot genealogy (seed=400).
+          Recall cost floor: Deloitte/GMA/FMI (2010), conservative. Earliest FDA enforcement of FSMA 204: July 20, 2028,
+          set by Congress. The compliance date change FDA proposed is not final.
         </p>
       </div>
 

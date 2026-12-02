@@ -8,7 +8,7 @@ Generates:
   - ~600 production batches (50 SKUs × ~4 runs/yr × 3 yr)
   - ~600 FG lots (1:1 with batches for this model)
   - ~2,400 shipment–lot links (each FG lot ships to 2–6 shipments)
-  - 3 packaging lots (one per scenario C variant)
+  - 1 packaging lot (the jar-lid lot behind Scenario C)
   - 3 preset scenario records (A, B, C)
 
 Throughput constraint: must reconcile with canonical $25M revenue.
@@ -110,12 +110,30 @@ INGREDIENTS = [
     ("ING-033", "Tamper-evident Seal",   "packaging",   False, "units"),
     ("ING-034", "10oz Glass Bottle",     "packaging",   False, "units"),
     ("ING-035", "2oz Snack Pouch Film",  "packaging",   False, "units"),
+    ("ING-036", "Glass Jar",             "packaging",   False, "units"),
+    ("ING-037", "Metal Jar Lid",         "packaging",   False, "units"),
 ]
+
+# Artisan Sauces packed in jars. AS-003 (hot sauce) and AS-006 (glaze) are
+# bottles, going by their platform product names, so they take no jar lid.
+JAR_SAUCE_SKUS = {f"CHP-AS-{n:03d}" for n in (1, 2, 4, 5, 7, 8, 9, 10)}
+JARS_PER_CASE = 12  # platform case_pack_qty; 12 for all eight SKUs
+
+# Cinderhaven buys the lids and supplies both co-packers. The lot covers every
+# jar-sauce batch made from its receipt to the end of the data.
+LID_LOT = {
+    "packaging_lot_id": "PKG-LID-250602-001",
+    "packaging_type":   "lid",
+    "supplier_name":    "Cascade Packaging Group",
+    "lot_code":         "CPG-25153-A",
+    "quantity_units":   360_000,
+    "received_date":    "2025-06-02",
+}
 
 # Which ingredients map to which product lines (for realistic BOM)
 LINE_INGREDIENTS = {
     "AS": ["ING-001", "ING-006", "ING-012", "ING-013", "ING-010", "ING-023",
-           "ING-022", "ING-030", "ING-031", "ING-032"],
+           "ING-022", "ING-030", "ING-031", "ING-032", "ING-036", "ING-037"],
     "SC": ["ING-001", "ING-002", "ING-011", "ING-014", "ING-020", "ING-023",
            "ING-022", "ING-030", "ING-031", "ING-032"],
     "PS": ["ING-003", "ING-004", "ING-005", "ING-007", "ING-023",
@@ -363,38 +381,15 @@ def generate_all():
                 cases_left -= ship_cases
 
     # ---------------------------------------------------------------------------
-    # Packaging lots (for Scenario C)
+    # Packaging lots (for Scenario C). No rng here: every earlier row is unchanged.
     # ---------------------------------------------------------------------------
-    pkg_lots = [
-        {
-            "packaging_lot_id": "PKG-LABEL-230110-001",
-            "packaging_type":   "label",
-            "supplier_name":    "Summit Label Solutions",
-            "lot_code":         "SLS-23010-A",
-            "quantity_units":   150_000,
-            "received_date":    "2023-01-10",
-        },
-        {
-            "packaging_lot_id": "PKG-LABEL-240115-001",
-            "packaging_type":   "label",
-            "supplier_name":    "Summit Label Solutions",
-            "lot_code":         "SLS-24015-B",
-            "quantity_units":   200_000,
-            "received_date":    "2024-01-15",
-        },
-    ]
-    records["packaging_lots"] = pkg_lots
-
-    # Assign packaging lots to batches (each batch uses labels from the
-    # nearest preceding label lot by received_date)
+    records["packaging_lots"] = [dict(LID_LOT)]
     for batch in records["production_batches"]:
-        eligible = [p for p in pkg_lots
-                    if p["received_date"] <= batch["production_date"]]
-        if eligible:
-            pkg_lot = eligible[-1]  # most recent prior lot
+        if (batch["sku_id"] in JAR_SAUCE_SKUS
+                and batch["production_date"] >= LID_LOT["received_date"]):
             records["batch_packaging_map"].append({
-                "batch_id":        batch["batch_id"],
-                "packaging_lot_id": pkg_lot["packaging_lot_id"],
+                "batch_id":         batch["batch_id"],
+                "packaging_lot_id": LID_LOT["packaging_lot_id"],
             })
 
     # ---------------------------------------------------------------------------
@@ -425,7 +420,7 @@ def generate_all():
         {
             "scenario_id":    "A",
             "title":          "Single Ingredient Lot",
-            "description":    "One chili flakes lot touches a single production run — bounded, manageable impact.",
+            "description":    "One chili flakes lot touches a single production run. The impact is bounded and manageable.",
             "root_node_type": "ingredient_lot",
             "root_node_id":   scenario_a_lot,
         },
@@ -439,11 +434,12 @@ def generate_all():
         },
         {
             "scenario_id":    "C",
-            "title":          "Packaging Lot Spanning Everything",
-            "description":    "One label run applied across batches regardless of ingredient. "
-                              "Every SKU sharing that label is implicated.",
+            "title":          "One Lid Lot Across Eight Sauces",
+            "description":    "One lot of jar lids fails to seal. Cinderhaven buys the lids and supplies "
+                              "both co-packers, so the lot reached eight Artisan Sauces across "
+                              "15 production runs, June to November 2025.",
             "root_node_type": "packaging_lot",
-            "root_node_id":   "PKG-LABEL-230110-001",
+            "root_node_id":   LID_LOT["packaging_lot_id"],
         },
     ]
 

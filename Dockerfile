@@ -9,6 +9,7 @@ RUN pip install --no-cache-dir -r requirements-api.txt
 # Copy API source and pipeline (dockerignore excludes heavy scripts)
 COPY api/ api/
 COPY pipeline/ pipeline/
+COPY reference/retailer_display_labels.json reference/
 
 # Non-root user
 RUN useradd -m appuser && chown -R appuser /app

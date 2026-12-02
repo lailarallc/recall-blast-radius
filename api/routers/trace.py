@@ -6,6 +6,7 @@ from fastapi import APIRouter, HTTPException
 
 from api.db import get_conn
 from api.models.genealogy import LotSummary, ScenarioGraph, TraceRequest, TraceResult
+from pipeline.labels import public_result
 from pipeline.graph import (
     _empty_scope,
     aggregate_shipments,
@@ -52,7 +53,7 @@ def trace_lot(request: TraceRequest):
             cur.close()
 
             G = aggregate_shipments(build_graph(rows))
-            return graph_to_api_format(G, request.lot_id, scope)
+            return public_result(graph_to_api_format(G, request.lot_id, scope))
 
         # Try packaging lot
         cur.execute(
@@ -64,7 +65,7 @@ def trace_lot(request: TraceRequest):
             pkg_rows = packaging_lot_rows(conn, request.lot_id)
             scope = packaging_lot_scope(conn, request.lot_id, pkg_rows)
             G = aggregate_shipments(build_graph(pkg_rows))
-            return graph_to_api_format(G, request.lot_id, scope)
+            return public_result(graph_to_api_format(G, request.lot_id, scope))
 
         cur.close()
         raise HTTPException(status_code=404, detail=f"Lot '{request.lot_id}' not found")

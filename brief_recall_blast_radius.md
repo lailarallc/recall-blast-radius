@@ -10,7 +10,7 @@
 
 A retailer or the FDA calls: an ingredient lot is implicated. FDA wants lot-level records within 24 hours. At most $25M brands, the genealogy that answers "which of our lots used it, which SKUs, which retailers, how many cases are still out there" lives in three places that have never been joined — the co-packer's batch records, the 3PL's shipment logs, and the ERP. The honest internal answer is "give us three days," and product keeps selling through while the days pass.
 
-FSMA 204 puts a date on this: traceability records at each Critical Tracking Event for foods on the Food Traceability List, compliance deadline July 20, 2028. Hot sauces and spice blends are not on the current FTL — but their fresh upstream ingredients can trigger requirements at the receiving CTE, and Walmart and Kroger are pushing KDE/CTE data expectations onto suppliers regardless of what FDA enforces first.
+FSMA 204 puts a date on this: traceability records at each Critical Tracking Event for foods on the Food Traceability List, which FDA may not enforce before July 20, 2028. Congress set that date; FDA's proposal to move the compliance date is not final. Hot sauces and spice blends are not on the current FTL — but their fresh upstream ingredients can trigger requirements at the receiving CTE, and Walmart and Kroger are pushing KDE/CTE data expectations onto suppliers regardless of what FDA enforces first.
 
 ## What Shipped
 
@@ -24,7 +24,7 @@ Scenario A is the recall brands imagine. One chili-flakes lot went into one prod
 
 Scenario B is the same ingredient at the same brand, except the co-manufacturer drew from that lot across 23 production batches. The result: 23 finished-goods lots, 14 SKUs across two of Cinderhaven's five product lines, all six retailers on the notification list, 5,785 cases still in channel — 47.8 times Scenario A's in-channel exposure, from one shared ingredient lot. Nothing about the contamination changed. The BOM position did.
 
-Scenario C rounds out the curve: a packaging lot — one label run — implicates 218 finished-goods lots and all 50 SKUs, 54,576 cases in channel, $491K–$764K to retrieve. The deeper the shared input sits in the bill of materials, the less linearly the radius scales.
+Scenario C shows that packaging needs lot tracking too. One lot of jar lids fails to seal. Cinderhaven buys the lids and supplies both co-packers, so the lot reaches eight Artisan Sauces: 15 finished-goods lots, 4,554 cases in channel, $41K to $64K to retrieve. That is 37.6 times Scenario A, with no bad ingredient anywhere.
 
 ## The Cost Framing, Stated Honestly
 
@@ -32,7 +32,7 @@ The tool prices Scenario B at $52K–$81K. That figure is total direct retrieval
 
 Set that against the industry-average cost of a full recall: $10M+ (Deloitte/GMA/FMI, 2010 — a conservative floor, before attorney fees or brand damage). The two numbers are not in tension; the gap between them is the argument. $10M is what happens when a brand — usually a larger one — cannot prove which lots are clean and withdraws broadly, then pays for testing, legal, PR, and shelf recovery on top. $52K–$81K is what a mid-size brand pays to retrieve exactly what one lot touched, and nothing else. Against Cinderhaven's estimated annual EBITDA of ~$3.7M (an assumed 11% of $33.2M TTM retail scan revenue, through 2025-12-27), the full-recall figure is roughly 2.7 years of earnings. The scoped figure is a bad month.
 
-One footnote on the superseded brief: its $600K–$1.2M "Scenario B" guess turns out to sit near the shipped Scenario C ($491K–$764K) — the everything-case, not the shared-ingredient case. The pre-build instinct overshot B by an order of magnitude and accidentally priced the worst case. That is what modeling instead of asserting buys.
+One footnote on the superseded brief: its $600K to $1.2M "Scenario B" guess overshot the modeled figure by an order of magnitude. That is what modeling instead of asserting buys.
 
 ## The Gap Is Genealogy Data, Not Software
 
@@ -62,11 +62,11 @@ Every number in this brief, and where it lives in the repo.
 | Scenario B scope | 23 lots, 14 SKUs, 2 product lines (AS, SC), 6 retailers, 5,785 cases in channel, 23,842 sold through | `pipeline/cache/scenario_graphs.json` (scenario B `scope` + node inventory); `frontend/index.html` narrative |
 | Blast-radius multiplier | 47.8× (5,785 ÷ 121 in-channel cases) | `pipeline/cache/scenario_graphs.json`; stated in `frontend/index.html` |
 | Scenario B retrieval cost | $52,065–$80,990, shown as $52K–$81K | `pipeline/cache/scenario_graphs.json`; `frontend/index.html` margin-math block |
-| Scenario C scope | 218 lots, 50 SKUs, 54,576 cases in channel, $491K–$764K | `pipeline/cache/scenario_graphs.json` (scenario C `scope`) |
+| Scenario C scope | 15 lots, 8 SKUs, 6 retailers, 4,554 cases in channel, 16,692 sold through, $40,986 to $63,756 | `pipeline/cache/scenario_graphs.json` (scenario C `scope`) |
 | Cost model | $9–$14 per in-channel case: disposal $4 + freight $1.50 + retailer fees $2.50 + admin $1; direct retrieval only | `data/models/genealogy/fct_blast_radius_scope.sql` (duplicated in `pipeline/graph.py`) |
 | Full-recall industry average | $10M+ | `frontend/index.html` hook + footnote (Deloitte/GMA/FMI, 2010) |
 | Cinderhaven EBITDA | ~$3.7M (assumed 11% × $33.2M TTM retail scan revenue, through 2025-12-27) | `frontend/index.html` margin-math block |
-| FSMA 204 deadline | July 20, 2028 (FR Doc. 2025-14967 + Continuing Appropriations Act of 2026) | `frontend/index.html` evidence footnote |
+| FSMA 204 earliest enforcement | July 20, 2028 (Continuing Appropriations Act of 2026; FDA's proposed rule FR Doc. 2025-14967 is not final) | `frontend/index.html` evidence footnote |
 | KDE/CTE coverage | 17 KDEs, 2 gaps (BOL reference docs) | `frontend/index.html` KDE table |
 | Dataset baseline | 50 SKUs, 5 product lines, 6 retailers, seed=400, synthetic | `README.md` data contract |
 | Offering price | $15K–$25K fixed-fee assessment | carried from the June 10 brief (business decision, not a computed figure) |

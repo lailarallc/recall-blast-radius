@@ -167,6 +167,7 @@ def genealogy_graph(context: AssetExecutionContext):
     """
     import json
     from pathlib import Path
+    from pipeline.labels import public_result
     from pipeline.graph import (
         build_graph, subgraph_for_root, aggregate_shipments,
         packaging_lot_rows, packaging_lot_scope,
@@ -227,7 +228,7 @@ def genealogy_graph(context: AssetExecutionContext):
 
         sub_G = aggregate_shipments(sub_G)
 
-        result = graph_to_api_format(sub_G, root_id, scope)
+        result = public_result(graph_to_api_format(sub_G, root_id, scope))
         scenario_responses.append({
             "id":          sid,
             "title":       scenario["title"],

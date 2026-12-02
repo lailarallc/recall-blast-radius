@@ -3,7 +3,8 @@ Standalone scenario cache builder — no Dagster required.
 Produces pipeline/cache/scenario_graphs.json for the /scenarios API endpoint.
 
 Usage:
-    python pipeline/build_cache.py
+    python pipeline/build_cache.py              # from Postgres
+    python pipeline/build_cache.py --from-seed  # from the generator, no database
 """
 
 import json
@@ -38,6 +39,20 @@ if __name__ == "__main__":
         graph_to_api_format, packaging_lot_rows, packaging_lot_scope,
         scope_row_to_panel, subgraph_for_root,
     )
+
+    from pipeline.labels import public_result
+
+    if "--from-seed" in sys.argv:
+        from pipeline.generate_genealogy import generate_all
+        from pipeline.seed_trace import trace
+        data = generate_all()
+        out = [{"id": s["scenario_id"], "title": s["title"], "description": s["description"],
+                "result": public_result(trace(data, s["root_node_type"], s["root_node_id"]))}
+               for s in data["scenarios"]]
+        path = Path(__file__).parent / "cache" / "scenario_graphs.json"
+        path.write_text(json.dumps(out, indent=2))
+        print(f"Wrote {path}")
+        sys.exit(0)
 
     print("Connecting...")
     conn = get_conn()
@@ -85,7 +100,7 @@ if __name__ == "__main__":
         result = graph_to_api_format(sub_G, root_id, scope)
         scenario_responses.append({
             "id": s["id"], "title": s["title"],
-            "description": s["description"], "result": result,
+            "description": s["description"], "result": public_result(result),
         })
         print(
             f"  Scenario {s['id']}: {sub_G.number_of_nodes()} nodes, "

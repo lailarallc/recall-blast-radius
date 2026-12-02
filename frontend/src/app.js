@@ -124,7 +124,7 @@ function renderScopePanel(scenario) {
     <hr class="scope-divider" />
 
     <div class="scope-cost-label">Est. direct cost</div>
-    <div class="scope-cost">${fmt(scope.cost_low)} – ${fmt(scope.cost_high)}</div>
+    <div class="scope-cost">${fmt(scope.cost_low)} to ${fmt(scope.cost_high)}</div>
 
     ${notifiers.length ? `
     <hr class="scope-divider" />
@@ -152,7 +152,7 @@ function renderComparisonStrip(scenarios) {
     { label: 'Lots',               get: s => s.result.scope.lots_affected.toLocaleString() },
     { label: 'SKUs',               get: s => s.result.scope.skus_affected.toLocaleString() },
     { label: 'Retailers to notify', get: s => String((s.result.scope.notification_list ?? []).length) },
-    { label: 'Est. direct cost',   get: s => `${fmt(s.result.scope.cost_low)} – ${fmt(s.result.scope.cost_high)}` },
+    { label: 'Est. direct cost',   get: s => `${fmt(s.result.scope.cost_low)} to ${fmt(s.result.scope.cost_high)}` },
     { label: '× vs Scenario A',    mult: true,
       get: s => multiplierLabel(s.result.scope.cases_in_channel, baseCases) },
   ];
@@ -189,7 +189,7 @@ function highlightComparison(id) {
 }
 
 function multiplierLabel(cases, base) {
-  if (!base) return '—';
+  if (!base) return 'n/a';
   const m = cases / base;
   if (m === 1) return '1×';
   return m < 100 ? `${m.toFixed(1)}×` : `${Math.round(m)}×`;
