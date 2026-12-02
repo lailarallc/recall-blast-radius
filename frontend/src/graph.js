@@ -116,7 +116,7 @@ export function renderGraph(selector, traceResult) {
     .force('x',         d3.forceX(width / 2).strength(0.04))
     .force('y',         d3.forceY(d => targetY(d, height)).strength(0.8))
     // Collision keeps nodes from stacking; padding scales with node radius.
-    .force('collision', d3.forceCollide(d => radius(d) + 8));
+    .force('collision', d3.forceCollide(d => radius(d) + (d.type === 'retailer' ? 48 : 8)));
 
   const linkSel = zoomLayer.append('g').attr('class', 'links')
     .selectAll('line')
