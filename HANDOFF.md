@@ -4,8 +4,9 @@
 
 **Did:** replaced Scenario C (D-019), dropped shipments after the data end, relabelled retailers, reworded the FSMA 204 date. The figures in the 2026-06-10 entry below are superseded.
 
-**OPEN: refused database login.** The password saved for `recall_blast_radius_app` in the local `data/profiles.yml` was refused through `fly proxy 15432:5432`. The local `.env` was not tried. No backup was taken and no database row was changed, so `/api/trace` and `/api/lots` still read the old rows (2 label lots, shipments after the data end). The pages are unaffected: they read the committed cache.
-**To fix:** the owner approves either putting the app's current password into the local `data/profiles.yml`, or resetting that role's password and updating the Fly `DATABASE_URL` secret with it. Never print the value. Then: back up, verify the backup, apply the D-019 rows in one transaction, rerun `dbt run`.
+**Database step: done.** The refused login reported earlier was a session mistake: `data/profiles.yml` reads its password from the `DBT_PASSWORD` variable, and the script sent that text as the password. The login in the local `.env` works. The D-019 rows were applied in one transaction after a verified backup, and the two derived tables were rebuilt with the dbt models' SQL (dbt is not installed on this machine). Live `/api/trace` checked: the cap lot gives the published Scenario C; both label lots return 404.
+**Backup:** `C:/Users/mssha/projects/published/_backups/recall-scenario-c-2026-12-02` (local only, 8 tables).
+**Next:** nothing open.
 
 ---
 
