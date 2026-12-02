@@ -24,7 +24,7 @@ Scenario A is the recall brands imagine. One chili-flakes lot went into one prod
 
 Scenario B is the same ingredient at the same brand, except the co-manufacturer drew from that lot across 23 production batches. The result: 23 finished-goods lots, 14 SKUs across two of Cinderhaven's five product lines, all six retailers on the notification list, 5,785 cases still in channel — 47.8 times Scenario A's in-channel exposure, from one shared ingredient lot. Nothing about the contamination changed. The BOM position did.
 
-Scenario C shows that packaging needs lot tracking too. One lot of jar lids fails to seal. Cinderhaven buys the lids and supplies both co-packers, so the lot reaches eight Artisan Sauces: 15 finished-goods lots, 4,554 cases in channel, $41K to $64K to retrieve. That is 37.6 times Scenario A, with no bad ingredient anywhere.
+Scenario C shows that packaging needs lot tracking too. One lot of bottle caps fails to seal. Cinderhaven buys the caps and supplies both co-packers, so the lot reaches all ten Artisan Sauces: 20 finished-goods lots, 5,475 cases in channel, $49K to $77K to retrieve. That is 45.2 times Scenario A, with no bad ingredient anywhere.
 
 ## The Cost Framing, Stated Honestly
 
@@ -62,7 +62,7 @@ Every number in this brief, and where it lives in the repo.
 | Scenario B scope | 23 lots, 14 SKUs, 2 product lines (AS, SC), 6 retailers, 5,785 cases in channel, 23,842 sold through | `pipeline/cache/scenario_graphs.json` (scenario B `scope` + node inventory); `frontend/index.html` narrative |
 | Blast-radius multiplier | 47.8× (5,785 ÷ 121 in-channel cases) | `pipeline/cache/scenario_graphs.json`; stated in `frontend/index.html` |
 | Scenario B retrieval cost | $52,065–$80,990, shown as $52K–$81K | `pipeline/cache/scenario_graphs.json`; `frontend/index.html` margin-math block |
-| Scenario C scope | 15 lots, 8 SKUs, 6 retailers, 4,554 cases in channel, 16,692 sold through, $40,986 to $63,756 | `pipeline/cache/scenario_graphs.json` (scenario C `scope`) |
+| Scenario C scope | 20 lots, 10 SKUs, 6 retailers, 5,475 cases in channel, 21,056 sold through, $49,275 to $76,650 | `pipeline/cache/scenario_graphs.json` (scenario C `scope`) |
 | Cost model | $9–$14 per in-channel case: disposal $4 + freight $1.50 + retailer fees $2.50 + admin $1; direct retrieval only | `data/models/genealogy/fct_blast_radius_scope.sql` (duplicated in `pipeline/graph.py`) |
 | Full-recall industry average | $10M+ | `frontend/index.html` hook + footnote (Deloitte/GMA/FMI, 2010) |
 | Cinderhaven EBITDA | ~$3.7M (assumed 11% × $33.2M TTM retail scan revenue, through 2025-12-27) | `frontend/index.html` margin-math block |

@@ -107,11 +107,11 @@ CREATE TABLE genealogy.fg_lots (
     -- in_warehouse | in_channel | sold_through | recalled | disposed
 );
 
--- Packaging lots: a lot of lids, labels, film or other packaging.
+-- Packaging lots: a lot of caps, labels, film or other packaging.
 -- Scenario C root node — one packaging lot can span many batches/SKUs.
 CREATE TABLE genealogy.packaging_lots (
-    packaging_lot_id    TEXT PRIMARY KEY,           -- e.g. PKG-LID-250602-001
-    packaging_type      TEXT NOT NULL,              -- lid | label | film | carton | corrugated
+    packaging_lot_id    TEXT PRIMARY KEY,           -- e.g. PKG-CAP-250602-001
+    packaging_type      TEXT NOT NULL,              -- cap | label | film | carton | corrugated
     supplier_name       TEXT NOT NULL,
     lot_code            TEXT NOT NULL,
     quantity_units      INTEGER NOT NULL,

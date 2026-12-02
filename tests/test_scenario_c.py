@@ -1,4 +1,4 @@
-"""Scenario C: the jar-lid lot. The committed cache must match the generator."""
+"""Scenario C: the bottle-cap lot. The committed cache must match the generator."""
 import importlib
 import json
 import re
@@ -36,8 +36,8 @@ def test_cache_matches_seed(data, cache):
 def test_scenario_c_scope(cache):
     scope = dict(cache[2]["result"]["scope"])
     assert len(scope.pop("notification_list")) == 6
-    assert scope == {"lots_affected": 15, "skus_affected": 8, "cases_in_channel": 4554,
-                     "cases_sold_through": 16692, "cost_low": 40986.0, "cost_high": 63756.0}
+    assert scope == {"lots_affected": 20, "skus_affected": 10, "cases_in_channel": 5475,
+                     "cases_sold_through": 21056, "cost_low": 49275.0, "cost_high": 76650.0}
 
 
 def test_scenarios_a_and_b_unchanged(cache):
@@ -46,14 +46,14 @@ def test_scenarios_a_and_b_unchanged(cache):
     assert got == [(1, 121, 1020), (23, 5785, 23842)]
 
 
-def test_lid_lot_is_physically_possible(data):
+def test_cap_lot_is_physically_possible(data):
     batches = {b["batch_id"]: b for b in data["production_batches"]}
     used = [batches[m["batch_id"]] for m in data["batch_packaging_map"]]
-    assert {b["sku_id"] for b in used} == gen.JAR_SAUCE_SKUS
+    assert {b["sku_id"] for b in used} == set(gen.BOTTLES_PER_CASE)
     assert {b["co_packer_id"] for b in used} == {"CP-EAST", "CP-CENTRAL"}
-    assert min(b["production_date"] for b in used) >= gen.LID_LOT["received_date"]
-    lids = sum(b["batch_quantity_cases"] for b in used) * gen.JARS_PER_CASE
-    assert lids == 345_096 <= gen.LID_LOT["quantity_units"]
+    assert min(b["production_date"] for b in used) >= gen.CAP_LOT["received_date"]
+    caps = sum(b["batch_quantity_cases"] * gen.BOTTLES_PER_CASE[b["sku_id"]] for b in used)
+    assert caps == 489_624 <= gen.CAP_LOT["quantity_units"]
 
 
 def test_no_real_retailer_name_is_served(cache):
@@ -77,6 +77,6 @@ def test_page_copy(cache):
     served = page + json.dumps(cache, ensure_ascii=False)
     assert not re.search("[–—]", served)
     assert "fictional company" in flat and "synthetic dataset" in flat
-    assert "Cinderhaven buys the jar lids and supplies both co-packers" in flat
+    assert "Cinderhaven buys the bottle caps and supplies both co-packers" in flat
     assert "earliest date FDA may enforce" in flat and "not final" in flat
     assert "compliance deadline" not in flat

@@ -8,7 +8,7 @@ Generates:
   - ~600 production batches (50 SKUs × ~4 runs/yr × 3 yr)
   - ~600 FG lots (1:1 with batches for this model)
   - ~2,400 shipment–lot links (each FG lot ships to 2–6 shipments)
-  - 1 packaging lot (the jar-lid lot behind Scenario C)
+  - 1 packaging lot (the bottle-cap lot behind Scenario C)
   - 3 preset scenario records (A, B, C)
 
 Throughput constraint: must reconcile with canonical $25M revenue.
@@ -110,30 +110,28 @@ INGREDIENTS = [
     ("ING-033", "Tamper-evident Seal",   "packaging",   False, "units"),
     ("ING-034", "10oz Glass Bottle",     "packaging",   False, "units"),
     ("ING-035", "2oz Snack Pouch Film",  "packaging",   False, "units"),
-    ("ING-036", "Glass Jar",             "packaging",   False, "units"),
-    ("ING-037", "Metal Jar Lid",         "packaging",   False, "units"),
+    ("ING-036", "Bottle Cap",            "packaging",   False, "units"),
 ]
 
-# Artisan Sauces packed in jars. AS-003 (hot sauce) and AS-006 (glaze) are
-# bottles, going by their platform product names, so they take no jar lid.
-JAR_SAUCE_SKUS = {f"CHP-AS-{n:03d}" for n in (1, 2, 4, 5, 7, 8, 9, 10)}
-JARS_PER_CASE = 12  # platform case_pack_qty; 12 for all eight SKUs
+# All ten Artisan Sauces use the 5oz bottle (ING-030) and the same cap.
+# Bottles per case: platform case_pack_qty.
+BOTTLES_PER_CASE = {f"CHP-AS-{n:03d}": 12 for n in range(1, 11)} | {"CHP-AS-003": 24}
 
-# Cinderhaven buys the lids and supplies both co-packers. The lot covers every
-# jar-sauce batch made from its receipt to the end of the data.
-LID_LOT = {
-    "packaging_lot_id": "PKG-LID-250602-001",
-    "packaging_type":   "lid",
+# Cinderhaven buys the caps and supplies both co-packers. The lot covers every
+# Artisan Sauce batch made from its receipt to the end of the data.
+CAP_LOT = {
+    "packaging_lot_id": "PKG-CAP-250602-001",
+    "packaging_type":   "cap",
     "supplier_name":    "Cascade Packaging Group",
     "lot_code":         "CPG-25153-A",
-    "quantity_units":   360_000,
+    "quantity_units":   500_000,
     "received_date":    "2025-06-02",
 }
 
 # Which ingredients map to which product lines (for realistic BOM)
 LINE_INGREDIENTS = {
     "AS": ["ING-001", "ING-006", "ING-012", "ING-013", "ING-010", "ING-023",
-           "ING-022", "ING-030", "ING-031", "ING-032", "ING-036", "ING-037"],
+           "ING-022", "ING-030", "ING-031", "ING-032", "ING-036"],
     "SC": ["ING-001", "ING-002", "ING-011", "ING-014", "ING-020", "ING-023",
            "ING-022", "ING-030", "ING-031", "ING-032"],
     "PS": ["ING-003", "ING-004", "ING-005", "ING-007", "ING-023",
@@ -383,13 +381,13 @@ def generate_all():
     # ---------------------------------------------------------------------------
     # Packaging lots (for Scenario C). No rng here: every earlier row is unchanged.
     # ---------------------------------------------------------------------------
-    records["packaging_lots"] = [dict(LID_LOT)]
+    records["packaging_lots"] = [dict(CAP_LOT)]
     for batch in records["production_batches"]:
-        if (batch["sku_id"] in JAR_SAUCE_SKUS
-                and batch["production_date"] >= LID_LOT["received_date"]):
+        if (batch["sku_id"] in BOTTLES_PER_CASE
+                and batch["production_date"] >= CAP_LOT["received_date"]):
             records["batch_packaging_map"].append({
                 "batch_id":         batch["batch_id"],
-                "packaging_lot_id": LID_LOT["packaging_lot_id"],
+                "packaging_lot_id": CAP_LOT["packaging_lot_id"],
             })
 
     # ---------------------------------------------------------------------------
@@ -434,12 +432,12 @@ def generate_all():
         },
         {
             "scenario_id":    "C",
-            "title":          "One Lid Lot Across Eight Sauces",
-            "description":    "One lot of jar lids fails to seal. Cinderhaven buys the lids and supplies "
-                              "both co-packers, so the lot reached eight Artisan Sauces across "
-                              "15 production runs, June to November 2025.",
+            "title":          "One Bottle Cap Lot Across Ten Sauces",
+            "description":    "One lot of bottle caps fails to seal. Cinderhaven buys the caps and supplies "
+                              "both co-packers, so the lot reached all ten Artisan Sauces across "
+                              "20 production runs, June to November 2025.",
             "root_node_type": "packaging_lot",
-            "root_node_id":   LID_LOT["packaging_lot_id"],
+            "root_node_id":   CAP_LOT["packaging_lot_id"],
         },
     ]
 

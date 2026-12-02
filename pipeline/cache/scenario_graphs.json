@@ -890,15 +890,15 @@
   },
   {
     "id": "C",
-    "title": "One Lid Lot Across Eight Sauces",
-    "description": "One lot of jar lids fails to seal. Cinderhaven buys the lids and supplies both co-packers, so the lot reached eight Artisan Sauces across 15 production runs, June to November 2025.",
+    "title": "One Bottle Cap Lot Across Ten Sauces",
+    "description": "One lot of bottle caps fails to seal. Cinderhaven buys the caps and supplies both co-packers, so the lot reached all ten Artisan Sauces across 20 production runs, June to November 2025.",
     "result": {
-      "lot_id": "PKG-LID-250602-001",
+      "lot_id": "PKG-CAP-250602-001",
       "nodes": [
         {
-          "id": "PKG-LID-250602-001",
+          "id": "PKG-CAP-250602-001",
           "type": "packaging_lot",
-          "label": "PKG-LID-250602-001",
+          "label": "PKG-CAP-250602-001",
           "depth": 0
         },
         {
@@ -914,15 +914,33 @@
           "depth": 1
         },
         {
+          "id": "BTH-CP-CENTRAL-250707-0063",
+          "type": "batch",
+          "label": "25W28-063",
+          "depth": 1
+        },
+        {
           "id": "BTH-CP-CENTRAL-250711-0075",
           "type": "batch",
           "label": "25W28-075",
           "depth": 1
         },
         {
+          "id": "BTH-CP-CENTRAL-250714-0064",
+          "type": "batch",
+          "label": "25W29-064",
+          "depth": 1
+        },
+        {
           "id": "BTH-CP-CENTRAL-250803-0059",
           "type": "batch",
           "label": "25W31-059",
+          "depth": 1
+        },
+        {
+          "id": "BTH-CP-CENTRAL-250811-0066",
+          "type": "batch",
+          "label": "25W33-066",
           "depth": 1
         },
         {
@@ -941,6 +959,18 @@
           "id": "BTH-CP-CENTRAL-251102-0079",
           "type": "batch",
           "label": "25W44-079",
+          "depth": 1
+        },
+        {
+          "id": "BTH-CP-CENTRAL-251106-0037",
+          "type": "batch",
+          "label": "25W45-037",
+          "depth": 1
+        },
+        {
+          "id": "BTH-CP-CENTRAL-251123-0036",
+          "type": "batch",
+          "label": "25W47-036",
           "depth": 1
         },
         {
@@ -1022,6 +1052,18 @@
           "depth": 2
         },
         {
+          "id": "FGL-CHP-AS-003-251123-0036",
+          "type": "fg_lot",
+          "label": "LOT-AS003-20251123-11",
+          "depth": 2
+        },
+        {
+          "id": "FGL-CHP-AS-003-251106-0037",
+          "type": "fg_lot",
+          "label": "LOT-AS003-20251106-12",
+          "depth": 2
+        },
+        {
           "id": "FGL-CHP-AS-004-250612-0040",
           "type": "fg_lot",
           "label": "LOT-AS004-20250612-03",
@@ -1037,6 +1079,24 @@
           "id": "FGL-CHP-AS-005-250803-0059",
           "type": "fg_lot",
           "label": "LOT-AS005-20250803-11",
+          "depth": 2
+        },
+        {
+          "id": "FGL-CHP-AS-006-250707-0063",
+          "type": "fg_lot",
+          "label": "LOT-AS006-20250707-03",
+          "depth": 2
+        },
+        {
+          "id": "FGL-CHP-AS-006-250714-0064",
+          "type": "fg_lot",
+          "label": "LOT-AS006-20250714-04",
+          "depth": 2
+        },
+        {
+          "id": "FGL-CHP-AS-006-250811-0066",
+          "type": "fg_lot",
+          "label": "LOT-AS006-20250811-06",
           "depth": 2
         },
         {
@@ -1120,63 +1180,83 @@
       ],
       "edges": [
         {
-          "source": "PKG-LID-250602-001",
+          "source": "PKG-CAP-250602-001",
           "target": "BTH-CP-CENTRAL-250612-0040"
         },
         {
-          "source": "PKG-LID-250602-001",
+          "source": "PKG-CAP-250602-001",
           "target": "BTH-CP-CENTRAL-250613-0082"
         },
         {
-          "source": "PKG-LID-250602-001",
+          "source": "PKG-CAP-250602-001",
+          "target": "BTH-CP-CENTRAL-250707-0063"
+        },
+        {
+          "source": "PKG-CAP-250602-001",
           "target": "BTH-CP-CENTRAL-250711-0075"
         },
         {
-          "source": "PKG-LID-250602-001",
+          "source": "PKG-CAP-250602-001",
+          "target": "BTH-CP-CENTRAL-250714-0064"
+        },
+        {
+          "source": "PKG-CAP-250602-001",
           "target": "BTH-CP-CENTRAL-250803-0059"
         },
         {
-          "source": "PKG-LID-250602-001",
+          "source": "PKG-CAP-250602-001",
+          "target": "BTH-CP-CENTRAL-250811-0066"
+        },
+        {
+          "source": "PKG-CAP-250602-001",
           "target": "BTH-CP-CENTRAL-250928-0088"
         },
         {
-          "source": "PKG-LID-250602-001",
+          "source": "PKG-CAP-250602-001",
           "target": "BTH-CP-CENTRAL-251001-0048"
         },
         {
-          "source": "PKG-LID-250602-001",
+          "source": "PKG-CAP-250602-001",
           "target": "BTH-CP-CENTRAL-251102-0079"
         },
         {
-          "source": "PKG-LID-250602-001",
+          "source": "PKG-CAP-250602-001",
+          "target": "BTH-CP-CENTRAL-251106-0037"
+        },
+        {
+          "source": "PKG-CAP-250602-001",
+          "target": "BTH-CP-CENTRAL-251123-0036"
+        },
+        {
+          "source": "PKG-CAP-250602-001",
           "target": "BTH-CP-EAST-250605-0102"
         },
         {
-          "source": "PKG-LID-250602-001",
+          "source": "PKG-CAP-250602-001",
           "target": "BTH-CP-EAST-250713-0115"
         },
         {
-          "source": "PKG-LID-250602-001",
+          "source": "PKG-CAP-250602-001",
           "target": "BTH-CP-EAST-250811-0004"
         },
         {
-          "source": "PKG-LID-250602-001",
+          "source": "PKG-CAP-250602-001",
           "target": "BTH-CP-EAST-250905-0016"
         },
         {
-          "source": "PKG-LID-250602-001",
+          "source": "PKG-CAP-250602-001",
           "target": "BTH-CP-EAST-250910-0109"
         },
         {
-          "source": "PKG-LID-250602-001",
+          "source": "PKG-CAP-250602-001",
           "target": "BTH-CP-EAST-251108-0014"
         },
         {
-          "source": "PKG-LID-250602-001",
+          "source": "PKG-CAP-250602-001",
           "target": "BTH-CP-EAST-251111-0010"
         },
         {
-          "source": "PKG-LID-250602-001",
+          "source": "PKG-CAP-250602-001",
           "target": "BTH-CP-EAST-251129-0006"
         },
         {
@@ -1188,12 +1268,24 @@
           "target": "FGL-CHP-AS-007-250613-0082"
         },
         {
+          "source": "BTH-CP-CENTRAL-250707-0063",
+          "target": "FGL-CHP-AS-006-250707-0063"
+        },
+        {
           "source": "BTH-CP-CENTRAL-250711-0075",
           "target": "FGL-CHP-AS-007-250711-0075"
         },
         {
+          "source": "BTH-CP-CENTRAL-250714-0064",
+          "target": "FGL-CHP-AS-006-250714-0064"
+        },
+        {
           "source": "BTH-CP-CENTRAL-250803-0059",
           "target": "FGL-CHP-AS-005-250803-0059"
+        },
+        {
+          "source": "BTH-CP-CENTRAL-250811-0066",
+          "target": "FGL-CHP-AS-006-250811-0066"
         },
         {
           "source": "BTH-CP-CENTRAL-250928-0088",
@@ -1206,6 +1298,14 @@
         {
           "source": "BTH-CP-CENTRAL-251102-0079",
           "target": "FGL-CHP-AS-007-251102-0079"
+        },
+        {
+          "source": "BTH-CP-CENTRAL-251106-0037",
+          "target": "FGL-CHP-AS-003-251106-0037"
+        },
+        {
+          "source": "BTH-CP-CENTRAL-251123-0036",
+          "target": "FGL-CHP-AS-003-251123-0036"
         },
         {
           "source": "BTH-CP-EAST-250605-0102",
@@ -1296,6 +1396,30 @@
           "target": "RET-REGIONAL-NATURAL-GROCER"
         },
         {
+          "source": "FGL-CHP-AS-003-251123-0036",
+          "target": "RET-REGIONAL-NATURAL-GROCER"
+        },
+        {
+          "source": "FGL-CHP-AS-003-251123-0036",
+          "target": "RET-REGIONAL-GROUP"
+        },
+        {
+          "source": "FGL-CHP-AS-003-251123-0036",
+          "target": "RET-CONVENTIONAL-GROCER"
+        },
+        {
+          "source": "FGL-CHP-AS-003-251123-0036",
+          "target": "RET-NATIONAL-MASS-RETAILER"
+        },
+        {
+          "source": "FGL-CHP-AS-003-251106-0037",
+          "target": "RET-NATIONAL-MASS-RETAILER"
+        },
+        {
+          "source": "FGL-CHP-AS-003-251106-0037",
+          "target": "RET-REGIONAL-GROUP"
+        },
+        {
           "source": "FGL-CHP-AS-004-250612-0040",
           "target": "RET-CONVENTIONAL-GROCER"
         },
@@ -1325,6 +1449,30 @@
         },
         {
           "source": "FGL-CHP-AS-005-250803-0059",
+          "target": "RET-REGIONAL-GROUP"
+        },
+        {
+          "source": "FGL-CHP-AS-006-250707-0063",
+          "target": "RET-NATIONAL-MASS-RETAILER"
+        },
+        {
+          "source": "FGL-CHP-AS-006-250707-0063",
+          "target": "RET-REGIONAL-NATURAL-GROCER"
+        },
+        {
+          "source": "FGL-CHP-AS-006-250714-0064",
+          "target": "RET-REGIONAL-GROUP"
+        },
+        {
+          "source": "FGL-CHP-AS-006-250714-0064",
+          "target": "RET-CLUB-RETAILER"
+        },
+        {
+          "source": "FGL-CHP-AS-006-250714-0064",
+          "target": "RET-NATIONAL-MASS-RETAILER"
+        },
+        {
+          "source": "FGL-CHP-AS-006-250811-0066",
           "target": "RET-REGIONAL-GROUP"
         },
         {
@@ -1409,12 +1557,12 @@
         }
       ],
       "scope": {
-        "lots_affected": 15,
-        "skus_affected": 8,
-        "cases_in_channel": 4554,
-        "cases_sold_through": 16692,
-        "cost_low": 40986.0,
-        "cost_high": 63756.0,
+        "lots_affected": 20,
+        "skus_affected": 10,
+        "cases_in_channel": 5475,
+        "cases_sold_through": 21056,
+        "cost_low": 49275.0,
+        "cost_high": 76650.0,
         "notification_list": [
           "Club retailer",
           "Conventional grocer",
