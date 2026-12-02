@@ -7,6 +7,7 @@
 **Decision (owner, 2026-12-02):** Scenario C is one lot of bottle caps (`PKG-CAP-250602-001`) on all 10 Artisan Sauces. A jar-lid version was built first; the owner replaced it. Cinderhaven buys the caps and supplies both co-packers; the page says so. Both label lots are removed.
 **Why:** Labels are printed per SKU, so one label run cannot reach 50 SKUs. The sauces keep the 5oz bottle already listed (ING-030).
 **Window rule:** every Artisan Sauce batch from receipt (2025-06-02) to the end of the data. Session calls for review: 500,000 caps bought against 489,624 used, and the supplier name (Cascade Packaging Group, from the platform's `SUP-PKG-01`).
+**Data end (owner, 2026-12-02):** the generator records no shipment dated after 2026-01-02. Three were dropped: one in Scenario C (58 cases in channel) and two outside every scenario.
 **Also:** retailers are served under the fleet labels (`reference/retailer_display_labels.json`), because the page shows dollar figures beside them. The seed and database keep real names. `build_cache.py --from-seed` rebuilds the cache with no database; a test holds the committed cache to it.
 **Supersedes in part:** D-001 and D-009 wording. July 20, 2028 is the earliest FDA may enforce, set by Congress. Never call it the compliance deadline; FDA's proposal is not final.
 **Do not:** apply one packaging lot to SKUs that could not share it.

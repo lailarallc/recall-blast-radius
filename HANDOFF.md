@@ -1,5 +1,14 @@
 # HANDOFF — recall-blast-radius
 
+## 2026-12-02: Scenario C is a bottle-cap lot
+
+**Did:** replaced Scenario C (D-019), dropped shipments after the data end, relabelled retailers, reworded the FSMA 204 date. The figures in the 2026-06-10 entry below are superseded.
+
+**OPEN: refused database login.** The password saved for `recall_blast_radius_app` in the local `data/profiles.yml` was refused through `fly proxy 15432:5432`. The local `.env` was not tried. No backup was taken and no database row was changed, so `/api/trace` and `/api/lots` still read the old rows (2 label lots, shipments after the data end). The pages are unaffected: they read the committed cache.
+**To fix:** the owner approves either putting the app's current password into the local `data/profiles.yml`, or resetting that role's password and updating the Fly `DATABASE_URL` secret with it. Never print the value. Then: back up, verify the backup, apply the D-019 rows in one transaction, rerun `dbt run`.
+
+---
+
 ## 2026-07-18 22:30 (wrap)
 
 **Started from:** recall live (Phase 7 done). Session opened as a 2-change scenario-viz request; grew into a security incident + full schema migration.

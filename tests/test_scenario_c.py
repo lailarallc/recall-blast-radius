@@ -36,8 +36,8 @@ def test_cache_matches_seed(data, cache):
 def test_scenario_c_scope(cache):
     scope = dict(cache[2]["result"]["scope"])
     assert len(scope.pop("notification_list")) == 6
-    assert scope == {"lots_affected": 20, "skus_affected": 10, "cases_in_channel": 5475,
-                     "cases_sold_through": 21056, "cost_low": 49275.0, "cost_high": 76650.0}
+    assert scope == {"lots_affected": 20, "skus_affected": 10, "cases_in_channel": 5417,
+                     "cases_sold_through": 20623, "cost_low": 48753.0, "cost_high": 75838.0}
 
 
 def test_scenarios_a_and_b_unchanged(cache):
@@ -54,6 +54,11 @@ def test_cap_lot_is_physically_possible(data):
     assert min(b["production_date"] for b in used) >= gen.CAP_LOT["received_date"]
     caps = sum(b["batch_quantity_cases"] * gen.BOTTLES_PER_CASE[b["sku_id"]] for b in used)
     assert caps == 489_624 <= gen.CAP_LOT["quantity_units"]
+
+
+def test_no_shipment_after_data_end(data):
+    assert max(s["ship_date"] for s in data["shipments"]) <= gen.DATA_END.isoformat()
+    assert {m["shipment_id"] for m in data["shipment_lot_map"]} == {s["shipment_id"] for s in data["shipments"]}
 
 
 def test_no_real_retailer_name_is_served(cache):

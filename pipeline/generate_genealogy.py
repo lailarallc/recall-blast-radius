@@ -360,6 +360,13 @@ def generate_all():
                 ship_date  = prod_date + timedelta(days=rng.randint(14, 45))
                 ship_id    = f"SHP-{prod_date.strftime('%y%m%d')}-{shipment_seq:05d}"
 
+                # Every draw still happens, so the stream is unchanged;
+                # a shipment dated after the data ends is just not recorded.
+                in_channel = int(ship_cases * rng.uniform(0.05, 0.35))
+                cases_left -= ship_cases
+                if ship_date > DATA_END:
+                    continue
+
                 records["shipments"].append({
                     "shipment_id":   ship_id,
                     "order_id":      f"ORD-{shipment_seq:06d}",
@@ -368,7 +375,6 @@ def generate_all():
                     "cases_shipped": ship_cases,
                 })
 
-                in_channel = int(ship_cases * rng.uniform(0.05, 0.35))
                 records["shipment_lot_map"].append({
                     "shipment_id":       ship_id,
                     "fg_lot_id":         fg_lot_id,
@@ -376,7 +382,6 @@ def generate_all():
                     "cases_in_channel":  in_channel,
                     "cases_sold_through": ship_cases - in_channel,
                 })
-                cases_left -= ship_cases
 
     # ---------------------------------------------------------------------------
     # Packaging lots (for Scenario C). No rng here: every earlier row is unchanged.

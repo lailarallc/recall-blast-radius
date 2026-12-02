@@ -1405,10 +1405,6 @@
         },
         {
           "source": "FGL-CHP-AS-003-251123-0036",
-          "target": "RET-CONVENTIONAL-GROCER"
-        },
-        {
-          "source": "FGL-CHP-AS-003-251123-0036",
           "target": "RET-NATIONAL-MASS-RETAILER"
         },
         {
@@ -1559,10 +1555,10 @@
       "scope": {
         "lots_affected": 20,
         "skus_affected": 10,
-        "cases_in_channel": 5475,
-        "cases_sold_through": 21056,
-        "cost_low": 49275.0,
-        "cost_high": 76650.0,
+        "cases_in_channel": 5417,
+        "cases_sold_through": 20623,
+        "cost_low": 48753.0,
+        "cost_high": 75838.0,
         "notification_list": [
           "Club retailer",
           "Conventional grocer",
