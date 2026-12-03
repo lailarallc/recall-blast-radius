@@ -7,7 +7,7 @@
 
 ## Current Focus
 
-Phase 7 complete. **2026-07-18:** post-launch maintenance arc done — security hardening (env-only DB config; leaked-but-dead credential removed from source/history), platform schema migration (`sku_id→sku`, `retailer_name→name`; reseed + dbt + cache), and redeploy. All verified live. No pending CC work on recall itself.
+Phase 7 complete. **2026-07-18:** post-launch maintenance arc done — security hardening (env-only DB config; leaked-but-dead credential removed from source/history), platform schema migration (`sku_id→sku`, `retailer_name→name`; reseed + dbt + cache), and redeploy. All verified live. **2026-12-02:** Scenario C replaced by the bottle-cap lot (D-019), deployed and checked live. No pending CC work on recall itself.
 
 Parked (needs explicit go-ahead — shared infra): cinderhaven-db's own `pg`-check / flex monitor credential state.
 

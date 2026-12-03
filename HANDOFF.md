@@ -1,5 +1,17 @@
 # HANDOFF — recall-blast-radius
 
+## 2026-12-02 20:22 (wrap)
+
+**Started from:** Scenario C was a label run that reached all 50 SKUs, which no label run could do.
+
+**Did:** Replaced it with the bottle-cap lot (D-019), deployed the API, the page and the website's FSMA 204 line, and changed the database after a verified backup. Separate request: asked to retire the old launch figures. Another session had already done it (platform 6a10550, website c008f7d). Checked that work and changed nothing: the drift gate blocks each requested form, and 187 live pages plus 13 scripts print none of them.
+
+**State:** Live page, API and database agree. Scenario C: 5,417 cases in channel, 20,623 sold, $48,753 to $75,838. Last Fly deploy (64e9c4b) succeeded. The shared checkout `published/recall-blast-radius` was 6 commits behind main before this wrap and was left alone. Branch `u19-bootstrap` belongs to another session.
+
+**Next:** Nothing open here. Known and left as is: the phone comparison table cuts off its last column by 18px until scrolled; Scenario A says "1 lots / 1 SKUs"; a 5oz bottle is unusual for marinara and salsa.
+
+---
+
 ## 2026-12-02: Scenario C is a bottle-cap lot
 
 **Did:** replaced Scenario C (D-019), dropped shipments after the data end, relabelled retailers, reworded the FSMA 204 date. The figures in the 2026-06-10 entry below are superseded.

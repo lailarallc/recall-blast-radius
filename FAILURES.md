@@ -4,6 +4,54 @@ Approaches that didn't work and why. Read before repeating.
 
 ---
 
+## 2026-12-02: A seed change was deployed while the owner was changing their mind
+
+**What failed:** The jar-lid Scenario C was merged and deployed on a paste that began "signed". The owner then sent "stop" and "Not signed". Cancelling the website deploy came too late, so the unwanted version was live until the bottle-cap version replaced it.
+
+**Why:** The merge and deploys ran back to back, so there was no point left to stop them.
+
+**Fix:** Check for new owner messages between the merge and each deploy, and say which step runs next.
+
+**Tags:** process, deploy, signature
+
+---
+
+## 2026-12-02: A script error was reported as a refused login
+
+**What failed:** A database script read the password line in `data/profiles.yml` as plain text. That line is a pointer to the `DBT_PASSWORD` variable, so the login failed and was reported as a bad password.
+
+**Why:** The script did not render the dbt template, and the failure was not checked against a second source.
+
+**Fix:** Read the login from the local `.env`. Before reporting a bad password, confirm that the script sent a real value. Never print it.
+
+**Tags:** postgres, dbt, credentials
+
+---
+
+## 2026-12-02: A live check passed over pages it never loaded
+
+**What failed:** One scan of the live site printed no old figures, but every page check had crashed. The output filter also hid the error lines. The sign was "0 js".
+
+**Why:** An edit to the script deleted a variable, and errors were caught and filtered out.
+
+**Fix:** Count the pages that loaded and fail if the count is wrong. Never filter error lines out of a check.
+
+**Tags:** verification, false-clean
+
+---
+
+## 2026-12-02: Deploys did not start during a GitHub outage
+
+**What failed:** Pushes to main started workflows 11 to 24 minutes late, or not at all. Deploys were run by hand.
+
+**Why:** GitHub outage, 11:26 AM to 3:51 PM Eastern (https://stspg.io/1vhl5mtky7g3). Our workflow files were fine.
+
+**Fix:** Check githubstatus.com before looking for a fault in the workflow, then use `gh workflow run <file> --ref main`.
+
+**Tags:** github-actions, deploy
+
+---
+
 ## 2026-07-18 — Per-row seed over the Fly proxy is slow and fragile
 
 **What failed:** `pipeline/seed.py` loads ~11k rows as individual `cur.execute` INSERTs inside one transaction. Over the Fly proxy this takes minutes, and the proxy tunnel (and a session teardown) dropped mid-load twice — each time the whole transaction rolled back, leaving the DDL-created tables empty. A `| grep` on the command also masked Python's real non-zero exit code (looked like exit 0).
