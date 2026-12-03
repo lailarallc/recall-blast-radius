@@ -8,7 +8,7 @@
 
 **State:** Live page, API and database agree. Scenario C: 5,417 cases in channel, 20,623 sold, $48,753 to $75,838. Last Fly deploy (64e9c4b) succeeded. The shared checkout `published/recall-blast-radius` was 6 commits behind main before this wrap and was left alone. Branch `u19-bootstrap` belongs to another session.
 
-**Next:** Nothing open here. Known and left as is: the phone comparison table cuts off its last column by 18px until scrolled; Scenario A says "1 lots / 1 SKUs"; a 5oz bottle is unusual for marinara and salsa.
+**Next:** Nothing open here. Accepted as is by the owner (2026-12-02), do not ask again: the phone comparison table cuts off its last column by 18px until scrolled; Scenario A says "1 lots / 1 SKUs"; a 5oz bottle is unusual for marinara and salsa.
 
 ---
 
