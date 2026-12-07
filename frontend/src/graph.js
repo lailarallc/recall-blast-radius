@@ -34,6 +34,13 @@ const DEPTH_BAND = [0.10, 0.30, 0.50, 0.70, 0.88];
 const LABEL_THRESHOLD = 25;
 const ALWAYS_LABELED = new Set(['ingredient_lot', 'packaging_lot', 'retailer']);
 
+// On a phone the 800-unit viewBox shrinks to about 340px, so 11-unit labels
+// render near 5px. Below 640px wide, labels are sized in screen pixels instead
+// (12 CSS px, the design system's chart-text minimum, at any zoom) and each
+// one is set right of, left of, or just below its node, whichever is clear.
+const NARROW_PX = 640;
+const MIN_LABEL_PX = 12;
+
 function targetY(d, height) {
   return (DEPTH_BAND[d.depth ?? 0] ?? 0.88) * height;
 }
@@ -66,6 +73,10 @@ export function renderGraph(selector, traceResult) {
     .append('svg')
     .attr('viewBox', `0 0 ${width} ${height}`)
     .attr('preserveAspectRatio', 'xMidYMid meet');
+
+  const box = svg.node().getBoundingClientRect();
+  const narrow = box.width > 0 && box.width < NARROW_PX;
+  const viewScale = Math.min(box.width / width, box.height / height);
 
   // Arrow marker — refX 0 because line endpoints are pre-shortened
   svg.append('defs').append('marker')
@@ -201,7 +212,8 @@ export function renderGraph(selector, traceResult) {
       if (d.y - r < minY) minY = d.y - r;
       if (d.y + r > maxY) maxY = d.y + r;
       // Labels run to the right of the node; reserve room so they don't clip.
-      const right = labeledSet.has(d) ? d.x + r + 6 + d.label.length * 6 : d.x + r;
+      // On a phone placeLabels() keeps labels inside instead.
+      const right = labeledSet.has(d) && !narrow ? d.x + r + 6 + d.label.length * 6 : d.x + r;
       if (right > maxX) maxX = right;
     });
     const bboxW = (maxX - minX) || 1;
@@ -221,10 +233,52 @@ export function renderGraph(selector, traceResult) {
       if (event.target.classList && event.target.classList.contains('graph-node')) return false;
       return !event.ctrlKey && !event.button;
     })
-    .on('zoom', event => zoomLayer.attr('transform', event.transform));
+    .on('zoom', event => {
+      zoomLayer.attr('transform', event.transform);
+      if (narrow) sizeLabels(event.transform.k);
+    });
 
+  // Narrow screens: pick each label's offset in screen pixels, at the fitted
+  // scale, so labels stay inside the SVG and clear of the labels placed before.
+  const labelOffset = new Map();
+  function placeLabels(t) {
+    const s = viewScale * t.k;
+    const padX = (box.width - viewScale * width) / 2;
+    const padY = (box.height - viewScale * height) / 2;
+    const h = MIN_LABEL_PX * 1.35;
+    const toPx = d => [padX + viewScale * (t.x + t.k * d.x), padY + viewScale * (t.y + t.k * d.y)];
+    // Labeled nodes are obstacles too, so a label never sits on another node.
+    const placed = labelNodes.map(d => {
+      const [x, y] = toPx(d), r = radius(d) * s;
+      return { x0: x - r, x1: x + r, y0: y - r, y1: y + r, node: d };
+    });
+    labelSel.attr('font-size', MIN_LABEL_PX / s);
+    labelSel.each(function (d) {
+      const w = this.getComputedTextLength() * s;
+      const [cx, cy] = toPx(d);
+      const r = radius(d) * s + 3;
+      const candidates = [[r, 0], [-r - w, 0], [-w / 2, r + h * 0.8],
+                          [r, h], [-r - w, h], [r, -h], [-r - w, -h]];
+      const rectAt = ([ox, oy]) => ({ x0: cx + ox, x1: cx + ox + w,
+                                      y0: cy + oy - h * 0.55, y1: cy + oy + h * 0.45 });
+      const fits = q => q.x0 >= 0 && q.x1 <= box.width && q.y0 >= 0 && q.y1 <= box.height &&
+        !placed.some(p => p.node !== d && q.x0 < p.x1 && p.x0 < q.x1 && q.y0 < p.y1 && p.y0 < q.y1);
+      const pick = candidates.find(c => fits(rectAt(c))) ?? candidates[0];
+      placed.push(rectAt(pick));
+      labelOffset.set(d, [pick[0], pick[1] + MIN_LABEL_PX * 0.35]);
+    });
+  }
+  function sizeLabels(k) {
+    const s = viewScale * k;
+    labelSel.attr('font-size', MIN_LABEL_PX / s)
+      .attr('dx', d => labelOffset.get(d)[0] / s)
+      .attr('dy', d => labelOffset.get(d)[1] / s);
+  }
+
+  const fit = fitTransform();
+  if (narrow) placeLabels(fit);
   svg.call(zoom);
-  svg.call(zoom.transform, fitTransform());
+  svg.call(zoom.transform, fit);
 
   // Click-to-pin
   let pinned = null;
