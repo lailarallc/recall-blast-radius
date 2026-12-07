@@ -606,6 +606,10 @@ body {
   border-top: 1px solid var(--gridline);
   padding-top: 12px;
 }
+.evidence-footnote a {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
 
 /* ── KDE/CTE table ── */
 .kde-table-wrap {

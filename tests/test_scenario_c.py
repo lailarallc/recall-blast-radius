@@ -85,3 +85,12 @@ def test_page_copy(cache):
     assert "Cinderhaven buys the bottle caps and supplies both co-packers" in flat
     assert "earliest date FDA may enforce" in flat and "not final" in flat
     assert "compliance deadline" not in flat
+
+
+def test_recall_cost_matches_its_source():
+    """D-020: the $10M is a sourced 2009 average, never a "$10M+" floor."""
+    flat = re.sub(r"\s+", " ", (ROOT / "frontend" / "index.html").read_text(encoding="utf-8"))
+    assert "10M+" not in flat and "floor" not in flat and "$10M in direct" not in flat
+    assert flat.count("in addition to brand damage and lost sales") >= 2
+    assert "2009" in flat and "54 large" in flat
+    assert "Sources, all opened 2026-12-06." in flat

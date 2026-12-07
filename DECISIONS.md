@@ -2,6 +2,17 @@
 
 ---
 
+## D-020: The recall cost is a sourced 2009 average, not a "$10M+" floor
+
+**Decision (session call for owner review, 2026-12-06):** The page shows "$10M", not "$10M+", as "the average cost of a recall ... in addition to brand damage and lost sales" reported by 54 large companies in Deloitte's May 2010 "Recall Execution Effectiveness" report for GMA, FMI and GS1 US (late-2009 survey). Cited as reported by Reliable Media (reliamag.com, updated 2026-11-02), opened 2026-12-06, because the Deloitte PDF could not be opened (the GS1 India copy returns 404; the Wayback Machine refused automated fetches).
+**Why:** The source states an average, not a floor, and says nothing about attorney fees or a cost breakdown, so "$10M+", "conservative floor", "before attorney fees" and "retrieval + logistics + testing + legal + PR + shelf recovery" went. The EBITDA comparison stays (10 / 3.66 = 2.7 years; 11% x $33.2M TTM is from canon) but now says it compares a large-company 2009 average, not "a full recall" at Cinderhaven.
+**Not the source:** "Recall: The Food Industry's Biggest Threat to Profitability" is a 2012 sponsored white paper by Tyco Integrated Security in Food Safety Magazine that repeats the figure as "direct costs" from an unnamed FMI/GMA study. GMA's October 2011 "Capturing Recall Costs" survey gives no average (per Advisen, June 2016: 52% of affected respondents put the impact above $10 million).
+**Also:** every other outside-world claim on the page now cites a source opened 2026-12-06 (FDA FSMA 204 page, FR Doc. 2025-14967, 21 CFR Part 1 Subpart S, FDA Food Traceability List). Unsourced "most brands" generalizations were rewritten as conditionals.
+**Supersedes:** D-004.
+**Do not:** show the recall figure as "$10M+" or a floor, call it "direct costs", or put it beside Cinderhaven figures without saying it is a 2009 large-company average, on any served surface: page hook, hook label, margin math, checklist 07, footnotes, README. Still carrying the old "$10M+" wording, left for the owner: `drafts/linkedin-post-draft.md` and `brief_recall_blast_radius.md` (neither is served).
+
+---
+
 ## D-019: Scenario C is a bottle-cap lot, not a label run
 
 **Decision (owner, 2026-12-02):** Scenario C is one lot of bottle caps (`PKG-CAP-250602-001`) on all 10 Artisan Sauces. A jar-lid version was built first; the owner replaced it. Cinderhaven buys the caps and supplies both co-packers; the page says so. Both label lots are removed.
