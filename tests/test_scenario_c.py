@@ -87,10 +87,16 @@ def test_page_copy(cache):
     assert "compliance deadline" not in flat
 
 
-def test_recall_cost_matches_its_source():
-    """D-020: the $10M is a sourced 2009 average, never a "$10M+" floor."""
-    flat = re.sub(r"\s+", " ", (ROOT / "frontend" / "index.html").read_text(encoding="utf-8"))
-    assert "10M+" not in flat and "floor" not in flat and "$10M in direct" not in flat
-    assert flat.count("in addition to brand damage and lost sales") >= 2
-    assert "2009" in flat and "54 large" in flat
-    assert "Sources, all opened 2026-12-06." in flat
+def test_no_outside_recall_cost_comparison(cache):
+    """D-021: the page compares only Cinderhaven's own modeled costs. No $10M, no EBITDA years."""
+    served = " ".join((ROOT / f).read_text(encoding="utf-8")
+                       for f in ("frontend/index.html", "frontend/src/app.js", "README.md"))
+    flat = re.sub(r"\s+", " ", served + json.dumps(cache, ensure_ascii=False))
+    for gone in ("$10M", "10 million", "EBITDA", "years of earnings", "2.7 years",
+                 "Deloitte", "Reliable Media", "reliamag", "full recall", "11%"):
+        assert gone.lower() not in flat.lower(), gone
+    c = cache[2]["result"]["scope"]
+    assert f"${c['cost_low']:,.0f} to ${c['cost_high']:,.0f}" == "$48,753 to $75,838"
+    page = re.sub(r"\s+", " ", (ROOT / "frontend" / "index.html").read_text(encoding="utf-8"))
+    assert page.count("$48,753 to $75,838") == 2  # hook and margin math
+    assert "Sources, all opened 2026-12-06." in page

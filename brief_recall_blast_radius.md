@@ -30,7 +30,7 @@ Scenario C shows that packaging needs lot tracking too. One lot of bottle caps f
 
 The tool prices Scenario B at $52K–$81K. That figure is total direct retrieval cost, and it is deliberately narrow: 5,785 in-channel cases × $9–$14 per case (disposal $4, freight $1.50, retailer handling fees $2.50, administration $1). It excludes sold-through units, lab testing, legal, PR, disposal of returned consumer units, lost shelf placement, and brand damage. It also assumes the recall is scoped to exactly the 23 affected lots — which is the entire premise of the tool.
 
-Set that against the industry-average cost of a full recall: $10M+ (Deloitte/GMA/FMI, 2010 — a conservative floor, before attorney fees or brand damage). The two numbers are not in tension; the gap between them is the argument. $10M is what happens when a brand — usually a larger one — cannot prove which lots are clean and withdraws broadly, then pays for testing, legal, PR, and shelf recovery on top. $52K–$81K is what a mid-size brand pays to retrieve exactly what one lot touched, and nothing else. Against Cinderhaven's estimated annual EBITDA of ~$3.7M (an assumed 11% of $33.2M TTM retail scan revenue, through 2025-12-27), the full-recall figure is roughly 2.7 years of earnings. The scoped figure is a bad month.
+Set that against Scenario C, the bottle-cap lot, on the same per-case model: $48,753 to $75,838. Each figure is what Cinderhaven pays to retrieve exactly what one lot touched, and each is only possible because the genealogy says which lots those are. Without it, the scope is every lot the brand cannot prove is clean, and the tool does not price that.
 
 One footnote on the superseded brief: its $600K to $1.2M "Scenario B" guess overshot the modeled figure by an order of magnitude. That is what modeling instead of asserting buys.
 
@@ -40,7 +40,7 @@ The graph looks like a visualization problem. It is not. The engagement-shaped p
 
 ## Audience and Offering
 
-- **Primary:** the CEO, for whom Scenario B is an existential framing — one bad lot against a year of earnings.
+- **Primary:** the CEO, for whom Scenario B is the framing that lands: one shared ingredient lot reaching 14 SKUs and every retailer.
 - **Secondary:** the QA manager who runs the annual mock recall and knows the binder is theater, and the insurance broker.
 - **Offering:** Traceability Readiness Assessment — fixed-fee, two weeks, $15K–$25K. KDE/CTE gap map against FSMA 204, lot-genealogy data assessment, a timed mock-recall drill with a blast-radius report, and a remediation roadmap. Client lift: batch record samples, a shipment log export, ERP production data, and one ops contact for 2–3 hours.
 
@@ -64,8 +64,6 @@ Every number in this brief, and where it lives in the repo.
 | Scenario B retrieval cost | $52,065–$80,990, shown as $52K–$81K | `pipeline/cache/scenario_graphs.json`; `frontend/index.html` margin-math block |
 | Scenario C scope | 20 lots, 10 SKUs, 6 retailers, 5,417 cases in channel, 20,623 sold through, $48,753 to $75,838 | `pipeline/cache/scenario_graphs.json` (scenario C `scope`) |
 | Cost model | $9–$14 per in-channel case: disposal $4 + freight $1.50 + retailer fees $2.50 + admin $1; direct retrieval only | `data/models/genealogy/fct_blast_radius_scope.sql` (duplicated in `pipeline/graph.py`) |
-| Full-recall industry average | $10M+ | `frontend/index.html` hook + footnote (Deloitte/GMA/FMI, 2010) |
-| Cinderhaven EBITDA | ~$3.7M (assumed 11% × $33.2M TTM retail scan revenue, through 2025-12-27) | `frontend/index.html` margin-math block |
 | FSMA 204 earliest enforcement | July 20, 2028 (Continuing Appropriations Act of 2026; FDA's proposed rule FR Doc. 2025-14967 is not final) | `frontend/index.html` evidence footnote |
 | KDE/CTE coverage | 17 KDEs, 2 gaps (BOL reference docs) | `frontend/index.html` KDE table |
 | Dataset baseline | 50 SKUs, 5 product lines, 6 retailers, seed=400, synthetic | `README.md` data contract |

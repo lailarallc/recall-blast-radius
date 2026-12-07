@@ -23,7 +23,7 @@ dom_checks:
       - selector: "h1.chart-title"
         label: Hook headline present
       - selector: ".hook-stat"
-        label: $10M recall-cost stat present
+        label: Scenario C modeled-cost stat present
       - selector: ".scenario-switcher"
         label: Scenario switcher present
       - selector: ".scenario-btn"
