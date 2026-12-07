@@ -1,5 +1,15 @@
 # HANDOFF — recall-blast-radius
 
+## 2026-12-07 16:47 (wrap): Prompt B wording and display fixes
+
+**Started from:** Prompt B, job 5: diagram labels too small on a narrow screen.
+
+**Did:** PR #3 (`pb/narrow-375`). The trace graph is drawn 800 units wide and scaled down, so labels were 5.3px at 375 and about 8px at 1440. Labels are now 12px at every width, with placement right, left or below each node to stay in bounds and clear of each other (`frontend/src/graph.js` only).
+
+**State:** PR #3 open, not merged; pytest 35 pass; CI client-mode, drift x2 pass. No file overlap with PR #2 (`fix/recall-cost-sourcing`).
+
+**Next:** Owner merges PR #3. Remove worktree `recall-blast-radius-pb-375` after merge.
+
 ## 2026-12-02 20:22 (wrap)
 
 **Started from:** Scenario C was a label run that reached all 50 SKUs, which no label run could do.
