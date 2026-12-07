@@ -77,6 +77,8 @@
 
 **Scope:** All Lailara portfolio pieces and deliverables using Playfair Display for headings, headline numbers, chart titles, or any text above 20px.
 
+**Update (session call for owner review, 2026-12-06):** 1.1 was not enough for numbers that start with "$": the UI review measured the glyph 7px past the box at 64px and 2px to 3px past it at 28px and 36px. Now `.hook-stat` 1.3, `.scope-headline` and `.margin-math__value` 1.25. Measure with the UI review; do not assume 1.1 holds.
+
 **Do not:** Use `line-height: 1` on any Playfair Display element intended to display cleanly in a browser or PDF. For body text (14–17px), the standard `line-height: 1.5–1.6` already covers this.
 
 ---
