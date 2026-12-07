@@ -34,11 +34,11 @@ const DEPTH_BAND = [0.10, 0.30, 0.50, 0.70, 0.88];
 const LABEL_THRESHOLD = 25;
 const ALWAYS_LABELED = new Set(['ingredient_lot', 'packaging_lot', 'retailer']);
 
-// On a phone the 800-unit viewBox shrinks to about 340px, so 11-unit labels
-// render near 5px. Below 640px wide, labels are sized in screen pixels instead
-// (12 CSS px, the design system's chart-text minimum, at any zoom) and each
-// one is set right of, left of, or just below its node, whichever is clear.
-const NARROW_PX = 640;
+// The 800-unit viewBox is scaled into the box CSS gives it, so 11-unit labels
+// rendered near 8px on a desktop and 5px on a phone. Labels are sized in screen
+// pixels instead (12 CSS px, the design system's chart-text minimum, at any
+// zoom) and each one is set right of, left of, or just below its node,
+// whichever is clear.
 const MIN_LABEL_PX = 12;
 
 function targetY(d, height) {
@@ -75,7 +75,7 @@ export function renderGraph(selector, traceResult) {
     .attr('preserveAspectRatio', 'xMidYMid meet');
 
   const box = svg.node().getBoundingClientRect();
-  const narrow = box.width > 0 && box.width < NARROW_PX;
+  const pxLabels = box.width > 0;
   const viewScale = Math.min(box.width / width, box.height / height);
 
   // Arrow marker — refX 0 because line endpoints are pre-shortened
@@ -212,8 +212,8 @@ export function renderGraph(selector, traceResult) {
       if (d.y - r < minY) minY = d.y - r;
       if (d.y + r > maxY) maxY = d.y + r;
       // Labels run to the right of the node; reserve room so they don't clip.
-      // On a phone placeLabels() keeps labels inside instead.
-      const right = labeledSet.has(d) && !narrow ? d.x + r + 6 + d.label.length * 6 : d.x + r;
+      // When labels are sized in pixels, placeLabels() keeps them inside instead.
+      const right = labeledSet.has(d) && !pxLabels ? d.x + r + 6 + d.label.length * 6 : d.x + r;
       if (right > maxX) maxX = right;
     });
     const bboxW = (maxX - minX) || 1;
@@ -235,10 +235,10 @@ export function renderGraph(selector, traceResult) {
     })
     .on('zoom', event => {
       zoomLayer.attr('transform', event.transform);
-      if (narrow) sizeLabels(event.transform.k);
+      if (pxLabels) sizeLabels(event.transform.k);
     });
 
-  // Narrow screens: pick each label's offset in screen pixels, at the fitted
+  // Pick each label's offset in screen pixels, at the fitted
   // scale, so labels stay inside the SVG and clear of the labels placed before.
   const labelOffset = new Map();
   function placeLabels(t) {
@@ -276,7 +276,7 @@ export function renderGraph(selector, traceResult) {
   }
 
   const fit = fitTransform();
-  if (narrow) placeLabels(fit);
+  if (pxLabels) placeLabels(fit);
   svg.call(zoom);
   svg.call(zoom.transform, fit);
 
