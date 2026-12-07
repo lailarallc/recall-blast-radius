@@ -18,7 +18,7 @@ Each scenario produces: units in channel, estimated sold-through, direct cost ra
 
 ## Why it matters
 
-At most $25M brands, the honest answer to "what's our blast radius?" is "give us three days" — while the FDA wants lot-level records within 24 hours and product keeps selling through. Scoping the recall in hours instead of days directly reduces units to dispose, retailers to notify unnecessarily, and administrative cost. The same genealogy backbone is what FSMA 204 traceability compliance requires.
+If the honest answer to "what's our blast radius?" is "give us three days," product keeps selling through the whole time. For foods on FDA's Food Traceability List, FSMA 204 lets FDA require lot-level records within 24 hours ([21 CFR 1.1455(c)](https://www.ecfr.gov/current/title-21/part-1/section-1.1455), opened 2026-12-06); FDA may not enforce it before July 20, 2028 ([FDA](https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods), opened 2026-12-06). Scoping the recall in hours instead of days directly reduces units to dispose, retailers to notify unnecessarily, and administrative cost. The same genealogy backbone is what FSMA 204 traceability compliance requires.
 
 Built on the Cinderhaven synthetic dataset — a specialty food brand doing $33.2M TTM revenue (retail scan, through 2025-12-27), 50 SKUs across 5 product lines and 6 contracted retailers. Data is synthetic; methodology and deliverables are real.
 
@@ -75,7 +75,7 @@ tests/      pytest suite (graph logic + API)
 
 ## Data contract
 
-**Canonical baseline:** 50 SKUs · 5 product lines (AS·PS·SC·DG·SB) · 6 retailers (Walmart·Costco·Whole Foods·Sprouts·Kroger·Regional Group) · 10 channels (6 retail + UNFI·KeHE·DPI + DTC)
+**Canonical baseline:** 50 SKUs · 5 product lines (AS·PS·SC·DG·SB) · 6 retailers (national mass retailer·club retailer·natural grocer·regional natural grocer·conventional grocer·Regional Group) · 10 channels (6 retail + Distributor A·Distributor B·Distributor C + DTC)
 
 Extends canonical with: ingredient lots · production batches · finished-goods lots · case-level allocation. Genealogy seed (seed=400) is isolated from platform streams per Cinderhaven canonical governance, registered in `CINDERHAVEN_CANONICAL.md` with drift-guard coverage.
 

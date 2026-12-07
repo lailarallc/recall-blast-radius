@@ -2,6 +2,30 @@
 
 ---
 
+## D-021: No outside recall-cost figure; compare only Cinderhaven's modeled costs
+
+**Decision (owner ruling 4, 2026-12-06):** The $10M recall figure and the EBITDA comparison built on it are removed from every surface: page hook, margin math, sources footnote, LinkedIn draft and brief. The page now compares only Cinderhaven's own modeled direct cost. The hook shows Scenario C, $48,753 to $75,838 (5,417 cases in channel at $9 to $14 per case; `pipeline/cache/scenario_graphs.json`, scenario C `cost_low`/`cost_high`, the same figures the scope panel shows rounded as "Est. direct cost"). The margin math sets Scenario B ($52,065 to $80,990) against Scenario C ($48,753 to $75,838), both as "est. direct cost".
+**Why (owner):** nobody could open the Deloitte report, the figure is from 2009, and it describes far larger companies than Cinderhaven. With it gone, the ~$3.7M EBITDA estimate and the assumed 11% margin had nothing to compare against, so they went too (canon files untouched).
+**Kept:** the FDA and eCFR citations, the conditionals rewritten under D-020, and the D-015 line-height fix.
+**Session call for owner review:** the margin math shows Scenario B in full dollars ($52,065 to $80,990, was "$52K to $81K") so both columns read the same way; checklist 07 and the scope panel still round to thousands.
+**Supersedes:** D-020 and D-004.
+**Do not:** put an industry or outside recall-cost figure, or an EBITDA or "years of earnings" comparison, on any served surface or draft. `tests/test_scenario_c.py::test_no_outside_recall_cost_comparison` checks the page, app.js, README and the scenario cache.
+
+---
+
+## D-020: The recall cost is a sourced 2009 average, not a "$10M+" floor
+
+**Superseded by D-021 (owner, 2026-12-06): the $10M figure and the EBITDA comparison are removed.**
+
+**Decision (session call for owner review, 2026-12-06):** The page shows "$10M", not "$10M+", as "the average cost of a recall ... in addition to brand damage and lost sales" reported by 54 large companies in Deloitte's May 2010 "Recall Execution Effectiveness" report for GMA, FMI and GS1 US (late-2009 survey). Cited as reported by Reliable Media (reliamag.com, updated 2026-11-02), opened 2026-12-06, because the Deloitte PDF could not be opened (the GS1 India copy returns 404; the Wayback Machine refused automated fetches).
+**Why:** The source states an average, not a floor, and says nothing about attorney fees or a cost breakdown, so "$10M+", "conservative floor", "before attorney fees" and "retrieval + logistics + testing + legal + PR + shelf recovery" went. The EBITDA comparison stays (10 / 3.66 = 2.7 years; 11% x $33.2M TTM is from canon) but now says it compares a large-company 2009 average, not "a full recall" at Cinderhaven.
+**Not the source:** "Recall: The Food Industry's Biggest Threat to Profitability" is a 2012 sponsored white paper by Tyco Integrated Security in Food Safety Magazine that repeats the figure as "direct costs" from an unnamed FMI/GMA study. GMA's October 2011 "Capturing Recall Costs" survey gives no average (per Advisen, June 2016: 52% of affected respondents put the impact above $10 million).
+**Also:** every other outside-world claim on the page now cites a source opened 2026-12-06 (FDA FSMA 204 page, FR Doc. 2025-14967, 21 CFR Part 1 Subpart S, FDA Food Traceability List). Unsourced "most brands" generalizations were rewritten as conditionals.
+**Supersedes:** D-004.
+**Do not:** show the recall figure as "$10M+" or a floor, call it "direct costs", or put it beside Cinderhaven figures without saying it is a 2009 large-company average, on any served surface: page hook, hook label, margin math, checklist 07, footnotes, README. Still carrying the old "$10M+" wording, left for the owner: `drafts/linkedin-post-draft.md` and `brief_recall_blast_radius.md` (neither is served).
+
+---
+
 ## D-019: Scenario C is a bottle-cap lot, not a label run
 
 **Decision (owner, 2026-12-02):** Scenario C is one lot of bottle caps (`PKG-CAP-250602-001`) on all 10 Artisan Sauces. A jar-lid version was built first; the owner replaced it. Cinderhaven buys the caps and supplies both co-packers; the page says so. Both label lots are removed.
@@ -66,6 +90,8 @@
 
 **Scope:** All Lailara portfolio pieces and deliverables using Playfair Display for headings, headline numbers, chart titles, or any text above 20px.
 
+**Update (session call for owner review, 2026-12-06):** 1.1 was not enough for numbers that start with "$": the UI review measured the glyph 7px past the box at 64px and 2px to 3px past it at 28px and 36px. Now `.hook-stat` 1.3, `.scope-headline` and `.margin-math__value` 1.25. Measure with the UI review; do not assume 1.1 holds.
+
 **Do not:** Use `line-height: 1` on any Playfair Display element intended to display cleanly in a browser or PDF. For body text (14–17px), the standard `line-height: 1.5–1.6` already covers this.
 
 ---
@@ -106,6 +132,7 @@
 ---
 
 ## D-004 — Recall cost figure and attribution
+**Superseded by D-020, then D-021 (no outside recall-cost figure).**  
 **Decision:** Use "$10M+ in direct costs" framed as a conservative floor. Correct attribution: 2010 Deloitte Consulting study commissioned by GMA and FMI (54 companies, $481B combined sales). Do NOT attribute to the GMA 2011 whitepaper — that document contains no $10M average; the attribution in secondary literature is a misattribution.  
 **Qualifier to include:** "2010 Deloitte/GMA/FMI; Consumer Brands Association data suggests >50% of companies now exceed this, making it a floor."  
 **Date:** 2026-06-10
