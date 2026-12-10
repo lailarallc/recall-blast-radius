@@ -141,11 +141,11 @@ def _deliverable_html(config, scope, provenance: Provenance, limitations, *, dra
 </header>
 <section class=ll-banner>
   <div class=ll-score>{scope['lots_affected']:,} finished-goods lots · {scope['cases_in_channel']:,.0f} cases in channel</div>
-  <div>direct cost {_fmt_dollars(scope['cost_low'])}–{_fmt_dollars(scope['cost_high'])}
+  <div>direct cost {_fmt_dollars(scope['cost_low'])} to {_fmt_dollars(scope['cost_high'])}
        · {len(scope['notification_list'])} trading partners to notify
        · {scope['cases_sold_through']:,.0f} cases already sold through</div>
   <div class=ll-basis>Basis: forward genealogy trace from the seed lot; cost = cases in channel
-       × ${COST_LOW_PER_CASE:.0f}–${COST_HIGH_PER_CASE:.0f}/case (disposal + freight + handling + admin)</div>
+       × ${COST_LOW_PER_CASE:.0f} to ${COST_HIGH_PER_CASE:.0f}/case (disposal + freight + handling + admin)</div>
 </section>
 <section class=ll-section>
   <h2 class=ll-h2>Notification list</h2>
