@@ -217,7 +217,7 @@ body {
   padding: 10px 14px;
   border-top: 1px solid var(--gridline);
   font-family: 'Source Sans 3', sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-secondary);
 }
 .graph-legend__item {

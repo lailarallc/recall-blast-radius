@@ -167,6 +167,12 @@ export function renderGraph(selector, traceResult) {
     .attr('font-size', 11)
     .attr('font-family', "'Source Sans 3', sans-serif")
     .attr('fill', '#333333')
+    // White halo (the graph's own background) so edges crossing a label
+    // do not cut through its letters.
+    .attr('stroke', '#ffffff')
+    .attr('stroke-width', 3)
+    .attr('stroke-linejoin', 'round')
+    .attr('paint-order', 'stroke')
     .attr('pointer-events', 'none')
     .attr('dx', d => radius(d) + 4)
     .attr('dy', 4);
@@ -252,7 +258,7 @@ export function renderGraph(selector, traceResult) {
       const [x, y] = toPx(d), r = radius(d) * s;
       return { x0: x - r, x1: x + r, y0: y - r, y1: y + r, node: d };
     });
-    labelSel.attr('font-size', MIN_LABEL_PX / s);
+    labelSel.attr('font-size', MIN_LABEL_PX / s).attr('stroke-width', 3 / s);
     labelSel.each(function (d) {
       const w = this.getComputedTextLength() * s;
       const [cx, cy] = toPx(d);
@@ -271,6 +277,7 @@ export function renderGraph(selector, traceResult) {
   function sizeLabels(k) {
     const s = viewScale * k;
     labelSel.attr('font-size', MIN_LABEL_PX / s)
+      .attr('stroke-width', 3 / s)
       .attr('dx', d => labelOffset.get(d)[0] / s)
       .attr('dy', d => labelOffset.get(d)[1] / s);
   }
