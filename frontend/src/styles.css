@@ -15,6 +15,8 @@
   --hk-70: #6dcdb5;
   --sg-55: #ee8a2a;
   --tokyo-40: #b82d4a;
+  --london-90: #e0e0e0;
+  --london-95: #f2f2f2;
 }
 
 /* Self-hosted fonts (Lailara design system: never use Google Fonts CDN) */
@@ -748,4 +750,68 @@ body {
   .chart-title { font-size: 18px; }
   #graph-container svg { height: 380px !important; }
   .pin-card { width: 160px; top: 8px; right: 8px; }
+
+  /* Tables stack each row as a labeled block (DS Tables > Mobile, <=640px).
+     No sideways scroll wrapper. */
+  #comparison-strip,
+  .kde-table-wrap { overflow-x: visible; }
+  .compare-table,
+  .compare-table tbody,
+  .compare-table tr,
+  .compare-table td,
+  .kde-table,
+  .kde-table tbody,
+  .kde-table tr,
+  .kde-table td {
+    display: block;
+    width: 100%;
+  }
+  .compare-table thead,
+  .kde-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .compare-table tr,
+  .kde-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--london-90);
+  }
+  .compare-table tbody tr:last-child,
+  .kde-table tr:last-child { border-bottom: none; }
+  .compare-table td,
+  .kde-table td {
+    border: none;
+    padding: 4px 12px;
+  }
+  .compare-table td[data-label],
+  .kde-table td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .compare-table td[data-label]::before,
+  .kde-table td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    text-align: left;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .compare-table td.compare-rowlabel { text-align: left; }
+  .compare-table td:empty,
+  .kde-table td:empty { display: none; }
+  .kde-table tr.kde-table__group-header {
+    padding: 0;
+    background: var(--london-95);
+  }
+  .kde-table .kde-table__group-header td { padding: 8px 12px; }
 }

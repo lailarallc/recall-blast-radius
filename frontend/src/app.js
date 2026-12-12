@@ -159,22 +159,22 @@ function renderComparisonStrip(scenarios) {
 
   el.innerHTML = `
     <div class="compare-title">All three scenarios, side by side</div>
-    <table class="compare-table">
-      <thead>
-        <tr>
-          <th class="compare-rowlabel"></th>
+    <table class="compare-table" role="table">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th class="compare-rowlabel" role="columnheader"></th>
           ${cols.map(s => `
-            <th class="compare-col" data-scenario="${s.id}">
+            <th class="compare-col" role="columnheader" data-scenario="${s.id}">
               <span class="compare-col__id">Scenario ${s.id}</span>
               <span class="compare-col__title">${s.title}</span>
             </th>`).join('')}
         </tr>
       </thead>
-      <tbody>
+      <tbody role="rowgroup">
         ${rows.map(r => `
-          <tr class="${r.mult ? 'compare-row--mult' : ''}">
-            <td class="compare-rowlabel">${r.label}</td>
-            ${cols.map(s => `<td class="compare-cell" data-scenario="${s.id}">${r.get(s)}</td>`).join('')}
+          <tr role="row" class="${r.mult ? 'compare-row--mult' : ''}">
+            <td class="compare-rowlabel" role="cell">${r.label}</td>
+            ${cols.map(s => `<td class="compare-cell" role="cell" data-scenario="${s.id}" data-label="Scenario ${s.id}">${r.get(s)}</td>`).join('')}
           </tr>`).join('')}
       </tbody>
     </table>
