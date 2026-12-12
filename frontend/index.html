@@ -124,128 +124,128 @@
         </p>
 
         <div class="kde-table-wrap">
-          <table class="kde-table">
-            <thead>
-              <tr>
-                <th>CTE</th>
-                <th>FDA KDE</th>
-                <th>Cinderhaven record</th>
-                <th>Status</th>
+          <table class="kde-table" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader">CTE</th>
+                <th role="columnheader">FDA KDE</th>
+                <th role="columnheader">Cinderhaven record</th>
+                <th role="columnheader">Status</th>
               </tr>
             </thead>
-            <tbody>
-              <tr class="kde-table__group-header">
-                <td colspan="4">Receiving (ingredient lots)</td>
+            <tbody role="rowgroup">
+              <tr class="kde-table__group-header" role="row">
+                <td colspan="4" role="cell">Receiving (ingredient lots)</td>
               </tr>
-              <tr>
-                <td></td>
-                <td>Traceability lot code (TLC)</td>
-                <td><code>ingredient_lot_id</code></td>
-                <td><span class="kde-status kde-status--pass">Captured</span></td>
+              <tr role="row">
+                <td role="cell" data-label="CTE"></td>
+                <td role="cell">Traceability lot code (TLC)</td>
+                <td role="cell" data-label="Cinderhaven record"><code>ingredient_lot_id</code></td>
+                <td role="cell" data-label="Status"><span class="kde-status kde-status--pass">Captured</span></td>
               </tr>
-              <tr>
-                <td></td>
-                <td>Commodity / product description</td>
-                <td><code>ingredients.name</code></td>
-                <td><span class="kde-status kde-status--pass">Captured</span></td>
+              <tr role="row">
+                <td role="cell" data-label="CTE"></td>
+                <td role="cell">Commodity / product description</td>
+                <td role="cell" data-label="Cinderhaven record"><code>ingredients.name</code></td>
+                <td role="cell" data-label="Status"><span class="kde-status kde-status--pass">Captured</span></td>
               </tr>
-              <tr>
-                <td></td>
-                <td>Quantity and unit of measure</td>
-                <td><code>quantity_kg</code></td>
-                <td><span class="kde-status kde-status--pass">Captured</span></td>
+              <tr role="row">
+                <td role="cell" data-label="CTE"></td>
+                <td role="cell">Quantity and unit of measure</td>
+                <td role="cell" data-label="Cinderhaven record"><code>quantity_kg</code></td>
+                <td role="cell" data-label="Status"><span class="kde-status kde-status--pass">Captured</span></td>
               </tr>
-              <tr>
-                <td></td>
-                <td>Supplier / shipper location</td>
-                <td><code>supplier_id</code></td>
-                <td><span class="kde-status kde-status--pass">Captured</span></td>
+              <tr role="row">
+                <td role="cell" data-label="CTE"></td>
+                <td role="cell">Supplier / shipper location</td>
+                <td role="cell" data-label="Cinderhaven record"><code>supplier_id</code></td>
+                <td role="cell" data-label="Status"><span class="kde-status kde-status--pass">Captured</span></td>
               </tr>
-              <tr>
-                <td></td>
-                <td>Receipt date</td>
-                <td><code>received_date</code></td>
-                <td><span class="kde-status kde-status--pass">Captured</span></td>
+              <tr role="row">
+                <td role="cell" data-label="CTE"></td>
+                <td role="cell">Receipt date</td>
+                <td role="cell" data-label="Cinderhaven record"><code>received_date</code></td>
+                <td role="cell" data-label="Status"><span class="kde-status kde-status--pass">Captured</span></td>
               </tr>
-              <tr>
-                <td></td>
-                <td>Reference document (BOL / PO)</td>
-                <td>none yet</td>
-                <td><span class="kde-status kde-status--warn">Planned</span></td>
-              </tr>
-
-              <tr class="kde-table__group-header">
-                <td colspan="4">Transformation (production batches)</td>
-              </tr>
-              <tr>
-                <td></td>
-                <td>New TLC assigned</td>
-                <td><code>fg_lot_id</code></td>
-                <td><span class="kde-status kde-status--pass">Captured</span></td>
-              </tr>
-              <tr>
-                <td></td>
-                <td>Input TLCs used</td>
-                <td><code>batch_ingredient_map</code></td>
-                <td><span class="kde-status kde-status--pass">Captured</span></td>
-              </tr>
-              <tr>
-                <td></td>
-                <td>Transformation date</td>
-                <td><code>production_date</code></td>
-                <td><span class="kde-status kde-status--pass">Captured</span></td>
-              </tr>
-              <tr>
-                <td></td>
-                <td>Location of transformation</td>
-                <td><code>co_packers.name</code></td>
-                <td><span class="kde-status kde-status--pass">Captured</span></td>
-              </tr>
-              <tr>
-                <td></td>
-                <td>Product description (output)</td>
-                <td><code>products.sku_id</code></td>
-                <td><span class="kde-status kde-status--pass">Captured</span></td>
-              </tr>
-              <tr>
-                <td></td>
-                <td>Quantity (output)</td>
-                <td><code>units_produced</code></td>
-                <td><span class="kde-status kde-status--pass">Captured</span></td>
+              <tr role="row">
+                <td role="cell" data-label="CTE"></td>
+                <td role="cell">Reference document (BOL / PO)</td>
+                <td role="cell" data-label="Cinderhaven record">none yet</td>
+                <td role="cell" data-label="Status"><span class="kde-status kde-status--warn">Planned</span></td>
               </tr>
 
-              <tr class="kde-table__group-header">
-                <td colspan="4">Shipping (finished goods lots)</td>
+              <tr class="kde-table__group-header" role="row">
+                <td colspan="4" role="cell">Transformation (production batches)</td>
               </tr>
-              <tr>
-                <td></td>
-                <td>TLC shipped</td>
-                <td><code>shipment_lot_id</code></td>
-                <td><span class="kde-status kde-status--pass">Captured</span></td>
+              <tr role="row">
+                <td role="cell" data-label="CTE"></td>
+                <td role="cell">New TLC assigned</td>
+                <td role="cell" data-label="Cinderhaven record"><code>fg_lot_id</code></td>
+                <td role="cell" data-label="Status"><span class="kde-status kde-status--pass">Captured</span></td>
               </tr>
-              <tr>
-                <td></td>
-                <td>Quantity and unit of measure</td>
-                <td><code>cases_shipped</code></td>
-                <td><span class="kde-status kde-status--pass">Captured</span></td>
+              <tr role="row">
+                <td role="cell" data-label="CTE"></td>
+                <td role="cell">Input TLCs used</td>
+                <td role="cell" data-label="Cinderhaven record"><code>batch_ingredient_map</code></td>
+                <td role="cell" data-label="Status"><span class="kde-status kde-status--pass">Captured</span></td>
               </tr>
-              <tr>
-                <td></td>
-                <td>Recipient name and location</td>
-                <td><code>retailers.name</code></td>
-                <td><span class="kde-status kde-status--pass">Captured</span></td>
+              <tr role="row">
+                <td role="cell" data-label="CTE"></td>
+                <td role="cell">Transformation date</td>
+                <td role="cell" data-label="Cinderhaven record"><code>production_date</code></td>
+                <td role="cell" data-label="Status"><span class="kde-status kde-status--pass">Captured</span></td>
               </tr>
-              <tr>
-                <td></td>
-                <td>Ship date</td>
-                <td><code>ship_date</code></td>
-                <td><span class="kde-status kde-status--pass">Captured</span></td>
+              <tr role="row">
+                <td role="cell" data-label="CTE"></td>
+                <td role="cell">Location of transformation</td>
+                <td role="cell" data-label="Cinderhaven record"><code>co_packers.name</code></td>
+                <td role="cell" data-label="Status"><span class="kde-status kde-status--pass">Captured</span></td>
               </tr>
-              <tr>
-                <td></td>
-                <td>Reference document (BOL)</td>
-                <td>none yet</td>
-                <td><span class="kde-status kde-status--warn">Planned</span></td>
+              <tr role="row">
+                <td role="cell" data-label="CTE"></td>
+                <td role="cell">Product description (output)</td>
+                <td role="cell" data-label="Cinderhaven record"><code>products.sku_id</code></td>
+                <td role="cell" data-label="Status"><span class="kde-status kde-status--pass">Captured</span></td>
+              </tr>
+              <tr role="row">
+                <td role="cell" data-label="CTE"></td>
+                <td role="cell">Quantity (output)</td>
+                <td role="cell" data-label="Cinderhaven record"><code>units_produced</code></td>
+                <td role="cell" data-label="Status"><span class="kde-status kde-status--pass">Captured</span></td>
+              </tr>
+
+              <tr class="kde-table__group-header" role="row">
+                <td colspan="4" role="cell">Shipping (finished goods lots)</td>
+              </tr>
+              <tr role="row">
+                <td role="cell" data-label="CTE"></td>
+                <td role="cell">TLC shipped</td>
+                <td role="cell" data-label="Cinderhaven record"><code>shipment_lot_id</code></td>
+                <td role="cell" data-label="Status"><span class="kde-status kde-status--pass">Captured</span></td>
+              </tr>
+              <tr role="row">
+                <td role="cell" data-label="CTE"></td>
+                <td role="cell">Quantity and unit of measure</td>
+                <td role="cell" data-label="Cinderhaven record"><code>cases_shipped</code></td>
+                <td role="cell" data-label="Status"><span class="kde-status kde-status--pass">Captured</span></td>
+              </tr>
+              <tr role="row">
+                <td role="cell" data-label="CTE"></td>
+                <td role="cell">Recipient name and location</td>
+                <td role="cell" data-label="Cinderhaven record"><code>retailers.name</code></td>
+                <td role="cell" data-label="Status"><span class="kde-status kde-status--pass">Captured</span></td>
+              </tr>
+              <tr role="row">
+                <td role="cell" data-label="CTE"></td>
+                <td role="cell">Ship date</td>
+                <td role="cell" data-label="Cinderhaven record"><code>ship_date</code></td>
+                <td role="cell" data-label="Status"><span class="kde-status kde-status--pass">Captured</span></td>
+              </tr>
+              <tr role="row">
+                <td role="cell" data-label="CTE"></td>
+                <td role="cell">Reference document (BOL)</td>
+                <td role="cell" data-label="Cinderhaven record">none yet</td>
+                <td role="cell" data-label="Status"><span class="kde-status kde-status--warn">Planned</span></td>
               </tr>
             </tbody>
           </table>
