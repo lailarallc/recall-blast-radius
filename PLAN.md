@@ -84,10 +84,10 @@ Parked (needs explicit go-ahead — shared infra): cinderhaven-db's own `pg`-che
 
 | Question | Status |
 |----------|--------|
-| Trace-back in v1? | Open |
-| Gate the checklist PDF? | Open |
-| Free lot picker vs. preset-only? | Open |
-| Genealogy seed number | Open |
+| Trace-back in v1? | Decided: forward only (D-006) |
+| Gate the checklist PDF? | Open — PDF export deferred (Phase 5) |
+| Free lot picker vs. preset-only? | Decided: both (D-007); the page uses presets only, the picker API (/api/lots, /api/trace) has no UI — see HANDOFF Needs you |
+| Genealogy seed number | Decided: 400 (D-005) |
 | Final title | Open — working: "The Blast Radius" |
 
 ---
@@ -101,6 +101,27 @@ Parked (needs explicit go-ahead — shared infra): cinderhaven-db's own `pg`-che
 
 ---
 
+## Improvement arc — 2026-12-16
+
+**Goal:** Improvement pass: close the 2026-09-23 audit's code findings that need no owner call.
+
+**Why this arc, why now:** Scheduled /improve batch (2026-12-16); the 2026-09-23 audit set the next review for 2026-12-22. No owner concerns open in HANDOFF (owner accepted the small leftovers on 2026-12-02). Audit found: no project CLAUDE.md; LIKE wildcards unescaped in /api/lots; cost constants in four places with sync comments naming two; requirements.txt pin with no Python 3.13 wheel; stale client-mode.yml text; stale Open Questions table.
+
+**Tasks:**
+- [x] Escape %, _ and backslash in the /api/lots search, with a test
+- [x] Name the $9/$14 cost constants in graph.py; one test holds graph.py, the dbt model, client_mode.py and the page copy together
+- [x] requirements.txt psycopg2-binary 2.9.10 (same as requirements-api.txt)
+- [x] client-mode.yml comments say v0.2.2 and the org-level secret
+- [x] Add CLAUDE.md; README structure lists every route
+- [x] Open Questions table reflects D-005/D-006/D-007
+- [x] Code review (ce-code-review) and its one agreed finding
+
+**Out of scope:** CORS * and the unused /api/trace and /api/lots endpoints (owner call, see HANDOFF Needs you); pinning `superfly/flyctl-actions/setup-flyctl@master` (Fly's documented usage; changes the deploy path, needs a deploy to verify); length cap on the `q` search parameter (pre-existing hardening, low value at LIMIT 50); explicit `ESCAPE` clause (Postgres default is backslash already); token-in-URL pattern in client-mode.yml pip install (pre-existing, masked by Actions).
+
+**Definition of done:** `python -m pytest tests -q` passes with the two new tests; CI client-mode command passes; drift gate clean; every commit local on `claude/improve-2026-12-16`.
+
+---
+
 ## Improvement History
 
 ### 2026-09-23 — Audit (health check only)
@@ -110,3 +131,10 @@ Parked (needs explicit go-ahead — shared infra): cinderhaven-db's own `pg`-che
 - **Checks run:** pytest 24/24 pass (tmp redirected in-repo); canonical drift gate clean; tree clean, on main, 1 local hook commit ahead of origin. Manual security/code/data pass replaced automated /security-review, /ce:review, data-science-reviewer.
 - **Action taken:** Audit only — no fixes this session
 - **Next review:** 2026-12-22
+
+### 2026-12-16 — Improvement pass
+- **Trigger:** scheduled review (/improve batch 2026-12-16)
+- **What was reviewed:** workflow files, API, graph and cost code, tests, dependencies, CI workflows, README, git history secrets (gitleaks), ce-code-review on the branch diff
+- **What was fixed:** LIKE-wildcard escape in /api/lots; named cost constants plus a four-copy agreement test; psycopg2-binary 2.9.10 in requirements.txt; client-mode.yml text; CLAUDE.md; README structure; Open Questions table; clearer failure message in the cost test (code review)
+- **Deferred:** CORS and unused endpoints (owner); flyctl action pin; q length cap; explicit ESCAPE clause; token-in-URL CI pattern
+- **Next review:** 2027-01-13
