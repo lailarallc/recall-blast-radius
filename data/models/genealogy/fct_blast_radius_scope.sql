@@ -67,7 +67,8 @@ select
     coalesce(r.notification_list, '{}') as notification_list,
     -- Cost model: disposal $4/case + freight $1.50/case + retailer fees $2.50/case + admin $1.00/case
     -- NOTE: the $9.00/$14.00 per-case low/high constants are duplicated in
-    -- pipeline/graph.py (packaging_lot_scope) — keep both in sync if they change.
+    -- pipeline/graph.py (COST_LOW_PER_CASE/COST_HIGH_PER_CASE) and client_mode.py.
+    -- tests/test_graph.py fails if the three drift apart.
     coalesce(s.cases_in_channel, 0) * 4.00  as disposal_cost,
     coalesce(s.cases_in_channel, 0) * 1.50  as freight_cost,
     coalesce(s.cases_in_channel, 0) * 2.50  as retailer_fee_cost,

@@ -13,6 +13,13 @@ import networkx as nx
 # exceeds this threshold — keeps D3 layouts readable for Scenario B.
 AGGREGATE_THRESHOLD = 60
 
+# Direct recall cost per case in channel, low and high. The same figures live in
+# data/models/genealogy/fct_blast_radius_scope.sql (direct_cost_low/high) and
+# client_mode.py (COST_LOW_PER_CASE/COST_HIGH_PER_CASE); tests/test_graph.py
+# fails if they drift apart.
+COST_LOW_PER_CASE = 9.0
+COST_HIGH_PER_CASE = 14.0
+
 
 def build_graph(rows: list[tuple]) -> nx.DiGraph:
     """
@@ -193,10 +200,8 @@ def packaging_lot_scope(conn, packaging_lot_id: str, rows: list[tuple]) -> dict:
         "skus_affected":      int(fg_row["skus_affected"] or 0),
         "cases_in_channel":   in_channel,
         "cases_sold_through": int(ship_row["cases_sold_through"] or 0),
-        # NOTE: the $9.00/$14.00 per-case low/high cost constants are duplicated in
-        # data/models/genealogy/fct_blast_radius_scope.sql — keep both in sync.
-        "cost_low":           round(in_channel * 9.0, 2),
-        "cost_high":          round(in_channel * 14.0, 2),
+        "cost_low":           round(in_channel * COST_LOW_PER_CASE, 2),
+        "cost_high":          round(in_channel * COST_HIGH_PER_CASE, 2),
         "notification_list":  sorted(notification_list),
     }
 

@@ -131,3 +131,30 @@ def test_empty_scope_shape():
     assert s["lots_affected"] == 0
     assert s["cost_low"] == 0.0
     assert s["notification_list"] == []
+
+
+def test_cost_per_case_constants_agree_everywhere():
+    """The $/case cost figures in graph.py, the dbt scope model and client_mode.py match.
+
+    Scenario C (packaging lot) is costed in graph.py, Scenarios A/B in the dbt
+    model, client data in client_mode.py; one figure changed alone would give
+    the three paths different cost ranges.
+    """
+    import re
+    from pathlib import Path
+
+    from pipeline.graph import COST_HIGH_PER_CASE, COST_LOW_PER_CASE
+
+    root = Path(__file__).parent.parent
+    sql = (root / "data/models/genealogy/fct_blast_radius_scope.sql").read_text(encoding="utf-8")
+    sql_low = float(re.search(r"\*\s*([\d.]+)\s+as direct_cost_low", sql).group(1))
+    sql_high = float(re.search(r"\*\s*([\d.]+)\s+as direct_cost_high", sql).group(1))
+    cm = (root / "client_mode.py").read_text(encoding="utf-8")
+    cm_low = float(re.search(r"^COST_LOW_PER_CASE\s*=\s*([\d.]+)", cm, re.M).group(1))
+    cm_high = float(re.search(r"^COST_HIGH_PER_CASE\s*=\s*([\d.]+)", cm, re.M).group(1))
+
+    assert (COST_LOW_PER_CASE, COST_HIGH_PER_CASE) == (sql_low, sql_high) == (cm_low, cm_high)
+
+    # The page copy states the same range in words.
+    page = (root / "frontend/index.html").read_text(encoding="utf-8")
+    assert f"${COST_LOW_PER_CASE:.0f} to ${COST_HIGH_PER_CASE:.0f} per case" in page

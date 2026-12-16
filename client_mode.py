@@ -47,7 +47,8 @@ from lailara_engagement.pos import to_frame
 TOOL = "recall-blast-radius"
 TOOL_VERSION = "1.0"
 
-# Direct per-case low/high cost constants — same as pipeline/graph.py.
+# Direct per-case low/high cost constants — same as pipeline/graph.py and
+# data/models/genealogy/fct_blast_radius_scope.sql (tests/test_graph.py checks).
 COST_LOW_PER_CASE = 9.0
 COST_HIGH_PER_CASE = 14.0
 
