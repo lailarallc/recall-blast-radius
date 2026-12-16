@@ -146,12 +146,18 @@ def test_cost_per_case_constants_agree_everywhere():
     from pipeline.graph import COST_HIGH_PER_CASE, COST_LOW_PER_CASE
 
     root = Path(__file__).parent.parent
-    sql = (root / "data/models/genealogy/fct_blast_radius_scope.sql").read_text(encoding="utf-8")
-    sql_low = float(re.search(r"\*\s*([\d.]+)\s+as direct_cost_low", sql).group(1))
-    sql_high = float(re.search(r"\*\s*([\d.]+)\s+as direct_cost_high", sql).group(1))
-    cm = (root / "client_mode.py").read_text(encoding="utf-8")
-    cm_low = float(re.search(r"^COST_LOW_PER_CASE\s*=\s*([\d.]+)", cm, re.M).group(1))
-    cm_high = float(re.search(r"^COST_HIGH_PER_CASE\s*=\s*([\d.]+)", cm, re.M).group(1))
+
+    def number(rel_path, pattern):
+        text = (root / rel_path).read_text(encoding="utf-8")
+        m = re.search(pattern, text, re.M | re.I)
+        assert m, f"{rel_path}: pattern {pattern!r} not found; update this test if the file was reformatted"
+        return float(m.group(1))
+
+    sql = "data/models/genealogy/fct_blast_radius_scope.sql"
+    sql_low = number(sql, r"\*\s*([\d.]+)\s+as direct_cost_low")
+    sql_high = number(sql, r"\*\s*([\d.]+)\s+as direct_cost_high")
+    cm_low = number("client_mode.py", r"^COST_LOW_PER_CASE\s*=\s*([\d.]+)")
+    cm_high = number("client_mode.py", r"^COST_HIGH_PER_CASE\s*=\s*([\d.]+)")
 
     assert (COST_LOW_PER_CASE, COST_HIGH_PER_CASE) == (sql_low, sql_high) == (cm_low, cm_high)
 
