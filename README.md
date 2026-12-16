@@ -66,11 +66,11 @@ Run tests with `pytest`. Deploys to Fly.io via `fly.toml` (API container defined
 ## Project structure
 
 ```
-api/        FastAPI app (routers/trace.py — /api/trace, /health)
+api/        FastAPI app (routers/trace.py — /api/scenarios, /api/trace, /api/lots; main.py — /health)
 pipeline/   Genealogy generator (seed=400), seed loader, scenario cache builder, Dagster assets
 data/       dbt project: staging + genealogy models, DDL, recursive trace SQL
 frontend/   Static site: index.html + D3 graph (src/graph.js, src/app.js)
-tests/      pytest suite (graph logic + API)
+tests/      pytest suite (graph logic, API, scenario C, client mode, prod guard); no database needed
 ```
 
 ## Data contract
