@@ -90,6 +90,11 @@ def get_scenarios():
     return json.loads(SCENARIO_CACHE.read_text())
 
 
+def _escape_like(text: str) -> str:
+    """Escape the LIKE metacharacters \\, % and _ with a backslash."""
+    return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
 @router.get("/lots", response_model=list[LotSummary])
 def list_lots(q: str = ""):
     """Search ingredient lots by lot ID or ingredient name. Returns up to 50 results."""
@@ -97,6 +102,9 @@ def list_lots(q: str = ""):
     try:
         cur = conn.cursor()
         if q:
+            # Escape LIKE wildcards so "%" or "_" in the query match literally
+            # (Postgres LIKE/ILIKE use backslash as the default escape character).
+            pattern = "%" + _escape_like(q) + "%"
             cur.execute(
                 """
                 SELECT il.ingredient_lot_id, i.name, il.received_date::text, il.status
@@ -106,7 +114,7 @@ def list_lots(q: str = ""):
                 ORDER BY il.received_date DESC
                 LIMIT 50
                 """,
-                (f"%{q}%", f"%{q}%"),
+                (pattern, pattern),
             )
         else:
             cur.execute(

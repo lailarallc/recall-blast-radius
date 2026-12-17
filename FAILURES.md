@@ -4,6 +4,18 @@ Approaches that didn't work and why. Read before repeating.
 
 ---
 
+## 2026-12-16: Reverting a mutation test also reverted a real edit
+
+**What failed:** To prove the new cost test fails on drift, `client_mode.py` was changed by sed and put back with `git checkout client_mode.py`. That also threw away the uncommitted comment fix in the same file.
+
+**Why:** `git checkout <file>` restores the index copy, not the copy before the mutation.
+
+**Fix:** Commit (or stash) real edits before a mutation test, or undo the mutation with the inverse edit. The lost comment was re-applied before commit.
+
+**Tags:** git, testing
+
+---
+
 ## 2026-12-02: A seed change was deployed while the owner was changing their mind
 
 **What failed:** The jar-lid Scenario C was merged and deployed on a paste that began "signed". The owner then sent "stop" and "Not signed". Cancelling the website deploy came too late, so the unwanted version was live until the bottle-cap version replaced it.

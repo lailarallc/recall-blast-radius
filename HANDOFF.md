@@ -1,5 +1,20 @@
 # HANDOFF — recall-blast-radius
 
+## 2026-12-16 (/improve batch)
+
+**Branch:** `claude/improve-2026-12-16`, worktree `C:/Users/mssha/projects/published/recall-blast-radius-improve-2026-12-16`. Local commits only: not pushed, not merged. Merging to main deploys the API to Fly (fly-deploy.yml runs on every push to main).
+
+**Did:** escaped LIKE wildcards in `/api/lots`; named the $9/$14 cost constants in `pipeline/graph.py` with a test that holds all four copies together; psycopg2-binary 2.9.10 in requirements.txt; client-mode.yml text says v0.2.2 and org-level secret; added CLAUDE.md; README structure; PLAN Open Questions. ce-code-review: 0 findings at P0-P2; one P3 (agreed by 3 reviewers) fixed. Tests 36 -> 38 pass; CI client-mode 5 pass; drift gate clean.
+
+**Needs you:**
+1. CORS `*` plus unused `/api/trace` and `/api/lots` (the page only calls `/api/scenarios`). Each opens a fresh connection to cinderhaven-db per request. Recommend: remove both endpoints, or restrict CORS to recall.lailarallc.com and the pages.dev origins. Left as is.
+2. Old recall DB password in git history (commits cbc500f `api/db.py`, e0b0041 `pipeline/build_cache.py`, June 2026); not in HEAD; rotated 2026-07-18. Recommend: leave history alone. Left as is.
+3. Merge `claude/improve-2026-12-16`: it triggers a Fly deploy (no API behavior change except /api/lots escaping).
+
+**Others' worktrees left alone:** `recall-blast-radius-mobile-tables` (fix/mobile-tables-stack), `recall-blast-radius-pa-fixes` (fix/recall-cost-sourcing); empty folder `recall-blast-radius-wrap`. The shared checkout is on main, 8 commits behind origin/main.
+
+**Next:** owner rulings on the Needs you list. Next /improve 2027-01-13.
+
 ## 2026-12-07 16:47 (wrap): Prompt B wording and display fixes
 
 **Started from:** Prompt B, job 5: diagram labels too small on a narrow screen.

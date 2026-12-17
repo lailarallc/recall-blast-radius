@@ -2,6 +2,19 @@
 
 ---
 
+## D-022: /improve 2026-12-16 calls (for owner review)
+
+**Date:** 2026-12-16. Made without asking under the batch's no-questions rule; each is reversible.
+
+- **CLAUDE.md created.** The repo had none. Built only from README, DECISIONS and the CI workflows; no new rules invented.
+- **Cost constants: named in graph.py, held together by a test, not a single source.** The dbt SQL and client_mode.py cannot import one Python constant cheaply (dbt is SQL; client_mode needs lailara_engagement), so `test_cost_per_case_constants_agree_everywhere` reads all four copies (graph.py, `fct_blast_radius_scope.sql`, client_mode.py, `frontend/index.html`) and fails on drift. No served figure changed.
+- **requirements.txt psycopg2-binary 2.9.9 -> 2.9.10.** Version bump of an existing dependency to match requirements-api.txt and the deployed image; nothing installed.
+- **Safe default, owner's call:** CORS stays `*` and the unused `/api/trace` and `/api/lots` endpoints stay. Removing them is a scope cut; narrowing CORS could break preview or pages.dev origins after deploy.
+- **Safe default, owner's call:** the old recall DB password left in history (2 commits, June 2026; rotated 2026-07-18 per HANDOFF) stays. Rewriting history needs a force push.
+- **Not pinned:** `superfly/flyctl-actions/setup-flyctl@master`. It is Fly's documented usage, and a pin changes the deploy path, which only a deploy can verify.
+
+---
+
 ## D-021: No outside recall-cost figure; compare only Cinderhaven's modeled costs
 
 **Decision (owner ruling 4, 2026-12-06):** The $10M recall figure and the EBITDA comparison built on it are removed from every surface: page hook, margin math, sources footnote, LinkedIn draft and brief. The page now compares only Cinderhaven's own modeled direct cost. The hook shows Scenario C, $48,753 to $75,838 (5,417 cases in channel at $9 to $14 per case; `pipeline/cache/scenario_graphs.json`, scenario C `cost_low`/`cost_high`, the same figures the scope panel shows rounded as "Est. direct cost"). The margin math sets Scenario B ($52,065 to $80,990) against Scenario C ($48,753 to $75,838), both as "est. direct cost".

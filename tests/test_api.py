@@ -49,3 +49,16 @@ def test_scenarios_served_from_cache():
     for s in data:
         assert s["result"]["nodes"], f"scenario {s['id']} has no nodes"
         assert "cases_in_channel" in s["result"]["scope"]
+
+
+def test_lots_search_escapes_like_wildcards():
+    """A "%" or "_" in the search box matches literally, not as a LIKE wildcard."""
+    mock_conn = MagicMock()
+    cur = mock_conn.cursor.return_value
+    cur.fetchall.return_value = []
+    with patch("api.routers.trace.get_conn", return_value=mock_conn):
+        resp = client.get("/api/lots", params={"q": "50%_a\\b"})
+    assert resp.status_code == 200
+    params = cur.execute.call_args[0][1]
+    assert params == ("%50\\%\\_a\\\\b%", "%50\\%\\_a\\\\b%")
+    mock_conn.close.assert_called_once()
