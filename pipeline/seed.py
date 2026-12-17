@@ -14,6 +14,10 @@ from pathlib import Path
 from pipeline import prod_guard
 from pipeline.generate_genealogy import generate_all
 
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")  # repo's gitignored .env; set vars win
+
 
 def _parse_url(url):
     """Return psycopg2 connect kwargs from a postgres URL, percent-decoding password."""

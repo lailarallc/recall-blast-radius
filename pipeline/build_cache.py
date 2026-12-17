@@ -15,6 +15,10 @@ from urllib.parse import urlparse, unquote
 
 import psycopg2
 
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")  # repo's gitignored .env; set vars win
+
 def get_conn():
     database_url = os.environ.get("DATABASE_URL")
     if not database_url:

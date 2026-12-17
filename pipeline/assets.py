@@ -4,6 +4,11 @@ from urllib.parse import urlparse, unquote
 from dagster import asset, AssetExecutionContext
 from pipeline import prod_guard
 from pipeline.generate_genealogy import generate_all
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")  # repo's gitignored .env; set vars win
 
 
 def _get_conn():
