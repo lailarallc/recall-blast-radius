@@ -231,3 +231,15 @@ End-to-end not run. Likely issues to find:
 ## Cost model (in fct_blast_radius_scope)
 Direct cost per in-channel case: $9–$14 (disposal $4 + freight $1.50 + retailer fees $2.50 + admin $1)
 This is the number that feeds the margin math in the piece.
+
+## 2026-12-17 19:11
+
+**What changed:** `pipeline/` (assets, build_cache, seed) now load secrets from this repo's gitignored `.env` (PR #12).
+
+**Why:** Secrets come from the repo's own `.env`, never from Windows variables (global CLAUDE.md, 2026-12-17). CI and live apps keep their own secrets.
+
+**State:** This repo uses its own database login, so today's superuser rotation did not touch it; one script was proven to connect from `.env` alone.
+
+**Next:** Nothing open from this change.
+
+---
