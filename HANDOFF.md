@@ -279,3 +279,15 @@ This is the number that feeds the margin math in the piece.
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-20 15:40
+
+**What changed:** The API serves only /api/scenarios, and CORS allows only the site (PR #18, 93b6f74).
+
+**Why:** /api/trace and /api/lots were unused by the page but live, and each call opened a cinderhaven-db connection (OPEN-ITEMS #31, D-023).
+
+**State:** Live: /health and /api/scenarios 200, /api/trace and /api/lots 404, CORS echoes recall.lailarallc.com and no other origin. Page draws the graph at 375 and 1440 with no console errors. The Fly app still holds a DATABASE_URL secret it no longer reads.
+
+**Next:** Remove the unused DATABASE_URL secret from the Fly app when convenient.
+
+---
