@@ -255,3 +255,15 @@ This is the number that feeds the margin math in the piece.
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-20 10:44
+
+**What changed:** Fly deploys wait for the full test suite, and setup-flyctl is pinned to 1.6
+
+**Why:** A failing test could still reach the live app, and the deploy tool was an unpinned master (NEEDS-YOU #144).
+
+**State:** Workflow files only. test_demo_golden.py needs the private lailara_engagement library, so it is not in the gate and runs in no workflow yet.
+
+**Next:** Run test_demo_golden.py in client-mode.yml, which already has the library.
+
+---
