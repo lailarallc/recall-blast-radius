@@ -2,6 +2,17 @@
 
 ---
 
+## D-023: The API serves only /api/scenarios; CORS allows the site only
+
+**Date:** 2026-12-20. Owner yes (OPEN-ITEMS #31), reversing the D-022 safe default.
+
+- **Removed:** `/api/trace`, `/api/lots` and `api/db.py`. The page calls only `/api/scenarios`, which reads the committed scenario cache, so each removed route only opened a cinderhaven-db connection per call for no visitor.
+- **CORS:** `https://recall.lailarallc.com`, any `recall-blast-radius.pages.dev` preview, and `localhost:3000` (the README's local frontend). GET only. Was `*`.
+- **Left alone:** the Fly app's `DATABASE_URL` secret, which the API no longer reads. Removing a secret is a separate step.
+- **Do not:** add a live tracing route back without a read-only login and a rate limit.
+
+---
+
 ## D-022: /improve 2026-12-16 calls (for owner review)
 
 **Date:** 2026-12-16. Made without asking under the batch's no-questions rule; each is reversible.

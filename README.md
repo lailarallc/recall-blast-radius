@@ -43,7 +43,7 @@ cd frontend && python -m http.server 3000
 
 ### With a database
 
-`/api/trace` and `/api/lots`, which trace any lot beyond the presets, read PostgreSQL. Its programs (`initdb`, `pg_ctl`, `createdb`) must be on PATH.
+The API itself needs no database. PostgreSQL is only for rebuilding the genealogy and the scenario cache. Its programs (`initdb`, `pg_ctl`, `createdb`) must be on PATH.
 
 ```bash
 # 1. Make and start a local PostgreSQL: port 55441, this machine only, no password
@@ -80,7 +80,7 @@ Run tests with `pytest`. Deploys to Fly.io via `fly.toml` (Fly builds the API im
 ## Project structure
 
 ```
-api/        FastAPI app (routers/trace.py — /api/scenarios, /api/trace, /api/lots; main.py — /health)
+api/        FastAPI app (routers/trace.py — /api/scenarios; main.py — /health)
 pipeline/   Genealogy generator (seed=400), seed loader, scenario cache builder, Dagster assets
 data/       dbt project: staging + genealogy models, DDL, recursive trace SQL
 frontend/   Static site: index.html + D3 graph (src/graph.js, src/app.js)
