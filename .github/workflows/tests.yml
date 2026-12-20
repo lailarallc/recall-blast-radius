@@ -1,0 +1,31 @@
+name: tests
+
+# Every test that runs without the private lailara_engagement library. The two
+# ignored files need it, and an expired token must not block a deploy;
+# test_client_mode.py runs in client-mode.yml.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call: # fly-deploy.yml runs this before it ships
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pandas openpyxl pytest httpx
+      - name: Full test suite
+        run: python -m pytest tests -q --ignore=tests/test_client_mode.py --ignore=tests/test_demo_golden.py
