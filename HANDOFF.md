@@ -291,3 +291,15 @@ This is the number that feeds the margin math in the piece.
 **Next:** Remove the unused DATABASE_URL secret from the Fly app when convenient.
 
 ---
+
+## 2026-12-20 16:05
+
+**What changed:** Removed the unused DATABASE_URL secret from the Fly app recall-blast-radius.
+
+**Why:** Since PR #18 the API reads only the scenario cache; the API imports nothing from pipeline/.
+
+**State:** The app holds no secrets. After the redeploy, /health and /api/scenarios return 200.
+
+**Next:** Nothing open.
+
+---
