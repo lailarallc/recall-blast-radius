@@ -267,3 +267,15 @@ This is the number that feeds the margin math in the piece.
 **Next:** Run test_demo_golden.py in client-mode.yml, which already has the library.
 
 ---
+
+## 2026-12-20 15:03
+
+**What changed:** README quick start no longer uses Docker
+
+**Why:** Owner's order. The preset scenarios need no database (`build_cache.py --from-seed`); tracing any other lot uses a native PostgreSQL on port 55441.
+
+**State:** Both routes were run end to end; their scenario caches hold the same content. The old step `python pipeline/seed.py` failed on import, so the README now says `python -m pipeline.seed`. No code changed; `docker-compose.yml` is still here, unused by the README.
+
+**Next:** Nothing open from this change.
+
+---
