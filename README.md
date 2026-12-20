@@ -24,44 +24,58 @@ Built on the Cinderhaven synthetic dataset — a specialty food brand doing $33.
 
 ## Quick start
 
-Prerequisites: Docker (for Postgres), Python 3.12+.
+Prerequisites: Python 3.12+. The three preset scenarios need no database.
 
 ```bash
-# 1. Start Postgres
-docker compose up -d db
-
-# 2. Install Python deps
+# 1. Install Python deps
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv/Scripts/activate
 pip install -r requirements.txt
 
-# 3. Load genealogy data (DDL + seeded rows, seed=400)
-export DATABASE_URL=postgresql://postgres:postgres@localhost:5432/recall_blast_radius
-python pipeline/seed.py
+# 2. Build the scenario cache from the generator (seed=400), no database
+python pipeline/build_cache.py --from-seed
 
-# 4. Build dbt models (fct_blast_radius, fct_blast_radius_scope)
-cp data/profiles.yml.example data/profiles.yml
-cd data && dbt run && cd ..
-
-# 5. Pre-compute the scenario cache
-python pipeline/build_cache.py   # add --from-seed to skip the database
-
-# 6. Start the API
+# 3. Start the API
 uvicorn api.main:app --reload
 
-# 7. Serve the frontend (static — no build step)
+# 4. Serve the frontend (static, no build step), in a second terminal
 cd frontend && python -m http.server 3000
 ```
 
-Run tests with `pytest`. Deploys to Fly.io via `fly.toml` (API container defined in `Dockerfile`).
+### With a database
+
+`/api/trace` and `/api/lots`, which trace any lot beyond the presets, read PostgreSQL. Its programs (`initdb`, `pg_ctl`, `createdb`) must be on PATH.
+
+```bash
+# 1. Make and start a local PostgreSQL: port 55441, this machine only, no password
+initdb -D ~/pgdata/recall -U postgres --auth=trust -E UTF8 --locale=C
+pg_ctl -D ~/pgdata/recall -o "-p 55441" -l ~/pgdata/recall.log -w start
+createdb -h localhost -p 55441 -U postgres recall_blast_radius
+
+# 2. Load genealogy data (DDL + seeded rows, seed=400)
+export DATABASE_URL=postgresql://postgres@localhost:55441/recall_blast_radius
+python -m pipeline.seed
+
+# 3. Build dbt models (fct_blast_radius, fct_blast_radius_scope)
+sed 's/port: 5432/port: 55441/' data/profiles.yml.example > data/profiles.yml
+(cd data && dbt run)
+
+# 4. Start the API in this terminal, where DATABASE_URL is set
+uvicorn api.main:app --reload
+
+# Stop the database when done
+pg_ctl -D ~/pgdata/recall stop
+```
+
+Run tests with `pytest`. Deploys to Fly.io via `fly.toml` (Fly builds the API image from `Dockerfile` on its own servers).
 
 ## Tech stack
 
 - **Python** — FastAPI + Uvicorn traversal API, NetworkX for graph construction and scope computation
-- **Postgres 16** — lot genealogy tables, recursive-CTE forward trace (`data/schema/`)
+- **PostgreSQL** — lot genealogy tables, recursive-CTE forward trace (`data/schema/`)
 - **dbt** — genealogy models layered on the platform (`data/models/`)
 - **Dagster** — asset integration with the wider Cinderhaven platform (`pipeline/assets.py`); standalone scripts (`pipeline/seed.py`, `pipeline/build_cache.py`) run without a Dagster instance
 - **D3 v7** — force-layout blast-radius visualization, vanilla JS frontend with no build step
-- **Deploy** — Docker, Fly.io
+- **Deploy** — Fly.io
 
 ## Project structure
 
