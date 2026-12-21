@@ -13,6 +13,9 @@ on:
       - ".github/workflows/frontend-deploy.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   deploy:
     name: Deploy frontend to Pages
