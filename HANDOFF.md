@@ -303,3 +303,15 @@ This is the number that feeds the margin math in the piece.
 **Next:** Nothing open.
 
 ---
+
+## 2026-12-21 12:24
+
+**What changed:** python-dotenv 1.0.1 to 1.2.2, pytest 8.4.2 to 9.0.3; `permissions: contents: read` in every workflow that lacked it.
+
+**Why:** OPEN-ITEMS #74 and #75. Dependabot alerts; the workflows now say how little access their token needs.
+
+**State:** No app code or figure changed. The 2 dagster alerts stay open: a big version jump, and dagster is not in the live app.
+
+**Next:** Nothing open from this change.
+
+---
