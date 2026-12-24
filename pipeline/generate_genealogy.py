@@ -26,7 +26,9 @@ The mapping between the two is the engagement.
 
 import random
 import hashlib
+import json
 from datetime import date, timedelta
+from pathlib import Path
 
 
 SEED = 400
@@ -41,13 +43,16 @@ SKUS = [
     for n in range(1, 11)
 ]
 
+_DOORS = json.loads(
+    (Path(__file__).resolve().parent.parent / "reference" / "canonical_values.json").read_text(encoding="utf-8")
+)["universe"]["stores_by_retailer"]
 RETAILERS = [
-    ("RET-WALMART",    "Walmart",       180),
-    ("RET-COSTCO",     "Costco",         60),
-    ("RET-WHOLEFOODS", "Whole Foods",   120),
-    ("RET-SPROUTS",    "Sprouts",        90),
-    ("RET-KROGER",     "Kroger",        150),
-    ("RET-REGIONAL",   "Regional Group", 40),
+    ("RET-WALMART",    "Walmart", _DOORS["walmart"]["all_time"]),
+    ("RET-COSTCO",     "Costco", _DOORS["costco"]["all_time"]),
+    ("RET-WHOLEFOODS", "Whole Foods", _DOORS["whole_foods"]["all_time"]),
+    ("RET-SPROUTS",    "Sprouts", _DOORS["sprouts"]["all_time"]),
+    ("RET-KROGER",     "Kroger", _DOORS["kroger"]["all_time"]),
+    ("RET-REGIONAL",   "Regional Group", _DOORS["regional_group"]["all_time"]),
 ]
 
 DATA_START = date(2023, 1, 1)
