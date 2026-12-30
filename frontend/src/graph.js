@@ -1,10 +1,10 @@
 const NODE_COLORS = {
   ingredient_lot: '#cc100a',
-  packaging_lot:  '#ee8a2a',
+  packaging_lot:  '#3a8fd0',
   batch:          '#1f2e7a',
-  fg_lot:         '#158f75',
+  fg_lot:         '#00775a',
   shipment:       '#8e9ad0',
-  retailer:       '#b82d4a',
+  retailer:       '#b04468',
 };
 
 const NODE_RADIUS = {
