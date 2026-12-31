@@ -104,3 +104,19 @@ def test_seed_from_cli_overrides_config(tmp_path):
     res = client_mode.run(str(cfg), str(tmp_path / "out"), _args(str(gp), str(sp), seed="B-1"))
     assert res["status"] == "ok"
     assert res["lots_affected"] == 2               # B-1 still reaches FG-1, FG-2
+
+
+def test_the_command_line_refuses_while_client_mode_is_reworked(tmp_path):
+    import subprocess
+    import sys
+
+    script = Path(__file__).resolve().parents[1] / "client_mode.py"
+    out = tmp_path / "out"
+    done = subprocess.run(
+        [sys.executable, str(script), "--config", "any.yml", "--out", str(out)],
+        capture_output=True,
+        text=True,
+    )
+    assert done.returncode != 0
+    assert "being reworked" in done.stderr
+    assert not out.exists()
